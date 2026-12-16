@@ -4,12 +4,12 @@
 window.PL1_POSTS.push({
   slug: "defcon2023-writeup-impossible-identity-crisis",
   title: "DefCon 2023 Write-Up: An Impossible Identity Crisis",
-  subtitle: "Full walkthrough of the DEF CON 2023 KC7 expert module: unwinding a 164-host BitLocker ransomware wave and a stealth password-spray espionage intrusion in parallel.",
+  subtitle: "Full walkthrough of the DEF CON 2023 KC7 expert module: unwinding a 164-host BitLocker ransomware wave and a stealth password-spray espionage intrusion in parallel. This challenge's difficulty is Don't Bother and is expected to take 10h+ hours to solve for an experienced analyst.",
   date: "2026-12-15",
   readTime: "18 min read",
   category: ["THREAT HUNTING", "WRITE-UP"],
   mitre: ["T1566.002", "T1110.003", "T1003.001", "T1003.003", "T1053.005", "T1486"],
-  summary: "Complete tracing of a 336-email BitLocker ransomware campaign alongside a Volt Typhoon-style Domain Admin and R&D exfiltration intrusion. This challenge's difficulty is `Don't Bother` and is expected to take 10h+ hours to solve for an experienced analyst.",
+  summary: "Complete tracing of a 336-email BitLocker ransomware campaign alongside a Volt Typhoon-style Domain Admin and R&D exfiltration intrusion.",
   sections: [
     {
       id: "scenario-and-kql-warmup",
