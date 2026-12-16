@@ -3,8 +3,8 @@
  */
 window.PL1_POSTS.push({
   slug: "bank-of-valdoria-heist-writeup",
-  title: "Hunting a simulation of the SolarWinds WHD multi-stage intrusion",
-  subtitle: "Working cold inside a 6.9-million-row KC7 dataset with zero guided hints: pivoting past broken alert templates and noisy workstation red herrings to reconstruct a full SolarWinds Web Help Desk breach.",
+  title: "Reconstructing the SolarWinds WHD multi-stage intrusion",
+  subtitle: "Working cold inside a 6.9 million rows dataset: pivoting past broken alert templates and noisy red herrings to reconstruct the full SolarWinds Web Help Desk breach.",
   date: "2026-05-11",
   readTime: "18 min read",
   category: ["THREAT HUNTING", "WRITE-UP"],
