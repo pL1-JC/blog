@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pL1 // Security Researcher</title>
+  <meta
+    name="description"
+    content="pL1: Security researcher with a focus on internal and behavioral threats."
+  />
+  <meta name="theme-color" content="#090707" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="pL1 Home">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 2L20 9L28 11L21 17L23 26L16 21L9 26L11 17L4 11L12 9L16 2Z" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="16" cy="15" r="2.6" fill="#d92626" />
+          </svg>
+        </span>
+        <span class="brand-handle">pL1</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#/" class="nav-link" data-route="home">Posts</a>
+        <a href="#/about" class="nav-link" data-route="about">About</a>
+        <a
+          href="https://www.linkedin.com/in/jeanchristopheauclair/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link"
+        >LinkedIn &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="site-main" tabindex="-1">
+    <noscript>
+      <div class="container">
+        <div class="callout callout-warning">
+          <p>JavaScript is required to render posts.</p>
+        </div>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="gothic-divider" aria-hidden="true">
+        <span></span>
+        <span class="divider-glyph">&#10022; &#8224; &#10022;</span>
+        <span></span>
+      </div>
+      <div class="footer-row">
+        <span class="footer-brand">pL1 // Internal &amp; Behavioral Threats Research</span>
+        <a
+          href="https://www.linkedin.com/in/jeanchristopheauclair/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >LinkedIn &#8599;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
