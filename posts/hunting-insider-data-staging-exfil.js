@@ -3,7 +3,7 @@
  */
 window.PL1_POSTS.push({
   slug: "hunting-insider-data-staging-exfil",
-  title: "Detecting Quiet Exfiltration: Behavioral Hunting for Insider Data Staging & Cloud Sync Abuse",
+  title: "Quiet Exfiltration: Behavioral Hunting for Insider Data Staging & Cloud Sync Abuse",
   subtitle: "Why static DLP alerts miss slow-burn internal threats, and how to catch archive staging, rclone/CLI cloud sync, and 30-day behavioral baseline deviations.",
   date: "2026-11-18",
   readTime: "10 min read",
