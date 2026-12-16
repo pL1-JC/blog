@@ -4,192 +4,195 @@
 window.PL1_POSTS.push({
   slug: "obsidianpossum-investigation-writeup",
   title: "Hunting an APT across a game studio",
-  subtitle: "A full walkthrough of the OBSIDIANPOSSUM investigation, from intel-driven quick wins to catching a mid-intrusion goal shift with KQL.",
+  subtitle: "Walking through the OBSIDIANPOSSUM intrusion step by step: starting from threat intel pivots, tracing credential theft, and catching a mid-intrusion goal shift once static IOCs go cold.",
   date: "2026-08-28",
-  readTime: "14 min read",
+  readTime: "15 min read",
   category: ["THREAT HUNTING", "WRITE-UP"],
   mitre: ["T1566.001", "T1059.001", "T1555.003", "T1021.002", "T1053.005", "T1041"],
-  summary: "Complete hunt activities from tracing spearphishing to browser credential theft, exfiltration and a silent pivot onto DFS-GAMES-SRV.",
+  summary: "How to pivot from a threat intel report across endpoint, email, and auth logs, and what hypotheses to test when an attacker goes dark and changes targets.",
   sections: [
     {
-      id: "scenario-and-intel",
-      heading: "01. Scenario & Starting Threat Intelligence",
+      id: "starting-with-intel",
+      heading: "01. Starting With Intel (and Knowing Where Intel Stops)",
       blocks: [
         {
           type: "p",
-          text: "KC7's **OBSIDIANPOSSUM** module puts you inside **Don't Focus Studios**, an indie game studio running an in-game currency called **Kibble** alongside a recent investor wave and a high-profile sponsorship deal. Using the `DontFocus` Azure Data Explorer database (`kc7001.eastus/DontFocus`), the goal is to determine whether the threat group **ObsidianPossum** breached the studio and how their objectives shifted mid-intrusion."
+          text: "When you drop into a new dataset like KC7's `DontFocus` database for Don't Focus Studios (an indie game studio running an in-game currency called **Kibble**), it is tempting to immediately start scrolling through `ProcessEvents` at random. Don't. If you have a threat intelligence brief on the actor (**ObsidianPossum**), the fastest way to prove whether they are actually inside your environment is to test their known habits first."
         },
         {
           type: "p",
-          text: "The starting threat intel report (*ObsidianPossum: Evolving Tactics in the Gaming Supply Chain*) profiles a China-based group active since 2019 targeting gaming studios, anti-cheat systems, build pipelines, and digital economies. It provides several high-confidence IOCs to jump-start triage: `inout_beacon_monitor.exe`, `output_beacon_monitor.exe`, `stolen_browser_creds.sqlite`, `stolen_chrome_creds.db`, lure/payload domains like `devtelemetrysync.org`, and staging IPs including `185.210.94.1`."
-        },
-        {
-          type: "callout",
-          variant: "note",
-          label: "INVESTIGATION CHECKPOINTS",
-          text: "Section 1 starts with `press_start` (Q1) and `ready_to_hunt` (Q2), and ends with `follow-the-trail` (Q6). Every answer in this write-up was verified directly against the KC7 challenge workbench for a 24/24 (2,270 pt) completion."
-        }
-      ]
-    },
-    {
-      id: "section-1-quick-wins",
-      heading: "02. Section 1: Intel Quick Wins",
-      blocks: [
-        {
-          type: "p",
-          text: "Starting from the threat intel report lets you score immediate wins before reconstructing the full kill chain. Querying `ProcessEvents` for `inout_beacon_monitor.exe` shows its earliest execution at `2025-08-11 09:22:51Z` on **`RDVX-LAPTOP`** (user `samuina`, spawned by `WINWORD.EXE`), before spreading to `MRZK-MACHINE`, `GEK5-LAPTOP`, and `MNKI-DESKTOP`."
-        },
-        {
-          type: "p",
-          text: "Next, pivoting the report's staging IP list across `AuthenticationEvents` surfaces a `Successful Login` from **`185.210.94.1`** onto **`FINANCE-SRV`** (`10.10.16.6`) as `finance_admin` at `2025-08-14 06:24:06Z`. Finally, searching `ProcessEvents` for `curl` reveals how the actor staged `HighValueTransactions.csv` and `Quarterly_Summary.xlsx` into **`Finance_Exports.zip`** and uploaded it via `curl -T` to `HambulgelerHustler.cn`."
+          text: "The intel brief gave us three concrete starting hooks: two custom beacon names (`inout_beacon_monitor.exe` and `output_beacon_monitor.exe`), a handful of staging IPs (`185.210.94.x` and `203.93.42.x`), and a habit of exfiltrating data with `curl`. Notice the goal here isn't just finding a hit, it is sorting chronologically so we know where the intrusion started."
         },
         {
           type: "code",
           language: "kql",
-          title: "s1_intel_quick_wins.kql",
-          code: `// Q3: Earliest host running the ObsidianPossum beacon
+          title: "01_intel_triage_pivots.kql",
+          code: `// 1. Sort ascending so we isolate patient zero instead of a later lateral hop
 ProcessEvents
 | where process_name has_any ("inout_beacon_monitor.exe", "output_beacon_monitor.exe")
 | project timestamp, hostname, username, parent_process_name, process_name, process_commandline
 | order by timestamp asc
 
-// Q4: Staging IP authenticating to an internal server
+// 2. Check whether any known staging IP ever authenticated directly to an internal host
 AuthenticationEvents
 | where src_ip in ("185.210.94.1", "185.210.94.2", "185.210.94.3", "185.210.94.4", "185.210.94.13", "185.210.94.21", "203.93.42.7", "203.93.42.8")
 | order by timestamp asc
 
-// Q5: Exfiltration via curl
+// 3. Look for curl usage, since defenders rarely see servers uploading zips via curl
 ProcessEvents
 | where process_name has "curl" or process_commandline has "curl"
 | project timestamp, hostname, username, parent_process_name, process_name, process_commandline`
+        },
+        {
+          type: "p",
+          text: "Those three queries immediately establish our baseline timeline. First, `inout_beacon_monitor.exe` ran on **`RDVX-LAPTOP`** (`samuina`) at `2025-08-11 09:22:51Z`, before showing up on three more workstations (`MRZK-MACHINE`, `GEK5-LAPTOP`, and `MNKI-DESKTOP`). Second, `185.210.94.1` logged directly into **`FINANCE-SRV`** as `finance_admin` on `2025-08-14 06:24:06Z`. Third, minutes before that login (`06:17:30Z`), the attacker bundled `HighValueTransactions.csv` and `Quarterly_Summary.xlsx` into **`Finance_Exports.zip`** and pushed it out via `curl -T` to `HambulgelerHustler.cn`."
+        },
+        {
+          type: "callout",
+          variant: "note",
+          label: "WHY PARENT PROCESS MATTERS",
+          text: "Notice that on `RDVX-LAPTOP`, `inout_beacon_monitor.exe` had `parent_process_name == \"WINWORD.EXE\"`. Whenever an implant spawns directly out of Office, your very next pivot should be the `Email` table for that user."
         }
       ]
     },
     {
-      id: "section-2-pivot",
-      heading: "03. Section 2: Following the Adversary's Path",
+      id: "working-backward-phishing",
+      heading: "02. Working Backward to Initial Access",
       blocks: [
         {
           type: "p",
-          text: "Pivoting backward from `samuina` (`salvador_muina@dontfocus-studios.com`) into the `Email` table exposes the initial spearphish sent on `2025-08-11 01:13:00Z` from `plasterconfiscating@yahoo.com` with the subject **`[EXTERNAL] Urgent: Build Server Credential Alert`** and attachment `fraud_credential_audit_report.docx`. Expanding the search across all lure attachments and domains shows **`9`** phishing emails sent to 5 employees, though only **`4`** opened the attachments (`samuina`, `rofriedman`, `mipiercy`, `mawalters`). Notably, Nettie Goodspeed ignored and reported her email to security."
+          text: "Seeing `WINWORD.EXE` tells us how the beacon got there: a malicious document. Querying `Employees` for `samuina` gives us `salvador_muina@dontfocus-studios.com`, so we check `Email` right before `2025-08-11 09:22Z`. That surfaces a message at `2025-08-11 01:13:00Z` from `plasterconfiscating@yahoo.com` with subject **`[EXTERNAL] Urgent: Build Server Credential Alert`** and attachment `fraud_credential_audit_report.docx`."
         },
         {
           type: "p",
-          text: "When Salvador opened the Word doc on `RDVX-LAPTOP`, a Base64-encoded PowerShell command downloaded `inout_beacon_monitor.exe` from **`devtelemetrysync.org`**. From there, the actor tried to access `\\\\KIBBLESTASH\\IPC$` using `currency_admin` and password **`d34tHC0n2025`**, and copied Firefox and Chrome credential databases into **`C:\\Windows\\Temp`** (`stolen_browser_creds.sqlite` and `stolen_chrome_creds.db`)."
-        },
-        {
-          type: "p",
-          text: "Checking `AuthenticationEvents` against `KibbleStash` confirms **`0`** successful ObsidianPossum logins: the vault held. However, on `GEK5-LAPTOP`, PowerShell parsed `stolen_browser_creds.sqlite` and printed `Found credentials for: FINANCE-SRV\\finance_admin`. That explains the `FINANCE-SRV` breach at **`2025-08-14T06:24:06Z`**, traced directly to **`Michael Piercy`** (`mipiercy`, MFA disabled)."
+          text: "A common mistake here is only querying for `sender == \"plasterconfiscating@yahoo.com\"`. Attackers rotate burner webmail accounts across waves. Instead, pivot on the **attachment names and lure link domains** you just found inside that first email. Doing that reveals **9** phishing emails sent across three different senders (`yahoo.com`, `protonmail.com`, `hotmail.com`) to five employees."
         },
         {
           type: "code",
           language: "kql",
-          title: "s2_phishing_and_credential_pivot.kql",
-          code: `// Q1 & Q2: Trace all campaign phishing emails
+          title: "02_scope_phishing_and_clicks.kql",
+          code: `// Broaden beyond the first sender by pivoting on attachments and link domains
 Email
 | where tostring(attachments) has_any ("fraud_credential_audit_report.docx", "KibbleStash_Audit_Report_v1.docx")
    or tostring(links) has_any ("ks-telemetry-sync.org", "kibblestash-reports.net", "buildrelay-studio.tech")
 | project timestamp, sender, recipient, subject, attachments
 | order by timestamp asc
 
-// Q5 & Q6: KibbleStash IPC$ password & browser credential dump path
+// Never assume delivery equals compromise: check who actually opened the doc
 ProcessEvents
-| where hostname == "RDVX-LAPTOP" and process_commandline has_any ("KIBBLESTASH", "stolen_browser_creds", "stolen_chrome_creds")
-| project timestamp, hostname, username, process_commandline
-| order by timestamp asc
-
-// Q9: Identify the employee behind the stolen FINANCE-SRV credentials
-ProcessEvents
-| where process_commandline has "finance_admin" and process_commandline has "stolen_browser_creds"
-| join kind=inner (Employees | project username, name, role, hostname) on username
-| project timestamp, hostname, username, name, role, process_commandline`
+| where process_commandline has_any ("fraud_credential_audit_report.docx", "KibbleStash_Audit_Report_v1.docx")
+| project timestamp, hostname, username, process_name, process_commandline
+| order by timestamp asc`
+        },
+        {
+          type: "p",
+          text: "Checking `ProcessEvents` separates delivery from execution: out of the five targeted employees, **4** actually opened the attachments (`samuina`, `rofriedman`, `mipiercy`, and `mawalters`), while Nettie Goodspeed ignored hers and reported it in `SecurityAlerts`. Inspecting `RDVX-LAPTOP` right around `09:22:51Z` also catches a Base64-encoded PowerShell dropper (`-Command \"$enc = ...\"`). Decoding that Base64 string shows it pulled `inout_beacon_monitor.exe` from **`devtelemetrysync.org`**."
         }
       ]
     },
     {
-      id: "section-3-goal-shift",
-      heading: "04. Section 3: Hunting the Mid-Intrusion Goal Shift",
+      id: "kibblestash-dead-end-to-finance",
+      heading: "03. The Dead End on KibbleStash and the Side-Door to Finance",
       blocks: [
         {
           type: "p",
-          text: "Blocked from KibbleStash, ObsidianPossum went quiet for nearly two months before shifting infrastructure and objectives (`playing_possum`, `time_to_hunt`, `gonna_bag_me_a_possum`). On `2025-10-08`, a new IP (`103.72.90.41`) reused `rofriedman` (compromised back in August) to log into **`ASST-MGMT-1000`**, where the attacker found and exfiltrated **`plaintextcreds.txt`** sitting in `C:\\Users\\Public\\Desktop\\plaintextcreds.txt`."
+          text: "Once the beacon landed on `RDVX-LAPTOP`, we want to know what the attacker actually tried to do on the host. Filtering `ProcessEvents` on `RDVX-LAPTOP` after `09:22Z` shows two clear moves: first, they tried mounting **`\\\\KIBBLESTASH\\IPC$`** as `currency_admin` using password **`d34tHC0n2025`** (an obvious attempt to reach the in-game currency vault). Second, they copied Firefox (`*.sqlite`) and Chrome (`Login Data`) credential databases into **`C:\\Windows\\Temp`** (`stolen_browser_creds.sqlite` and `stolen_chrome_creds.db`)."
         },
         {
           type: "p",
-          text: "Armed with fresh credentials, a second external IP (`103.72.90.42`, linked via `PassiveDns` to **`kb-update-tools.org`**) tested accounts across `KibbleStash`, `DC-01`, and `DFS-GAMES-SRV`. Charlene Patterson (`chpatterson`) had MFA enabled and blocked them, but **`Barry Shmelly`** (`bashmelly`, Build/Deployment Engineer, MFA disabled) succeeded on **`DFS-GAMES-SRV`** on `2025-11-03 01:38:48Z`."
-        },
-        {
-          type: "p",
-          text: "On `DFS-GAMES-SRV`, ObsidianPossum dumped `lsass.dmp` via `comsvcs.dll`, saved `SAM` and `SYSTEM` registry hives, and created an `ONSTART` scheduled task running **`game_service_monitor.ps1`** from `C:\\Windows\\System32\\`. Three days later, they pivoted from finance theft to game IP and ransomware: exfiltrating `GameKeys.json`, `ReleaseCreds.json`, and `lsass.dmp` to **`kb-update-tools.org`**, then staging `death_lock.exe` before closing out the module with `possum_is_now_dead`."
+          text: "So did they ever crack `KibbleStash`? Checking `AuthenticationEvents` for `KibbleStash` shows only failed logins (**0** successful logins by the actor). That raises an important question: if `KibbleStash` held, how did `185.210.94.1` already have valid `finance_admin` credentials for `FINANCE-SRV` three days later?"
         },
         {
           type: "code",
           language: "kql",
-          title: "s3_goal_shift_hunting.kql",
-          code: `// Q3 & Q4: Hunt desktop credential discovery across workstations
-ProcessEvents
-| where process_commandline has "Desktop" and process_name !in ("excel.exe", "dumpit.exe")
-| project timestamp, hostname, username, process_name, process_commandline
-| order by timestamp asc
-
-// Q5: Hunt persistence scripts & scheduled tasks after October
-ProcessEvents
-| where process_name =~ "schtasks.exe" or process_commandline has_any ("schtasks", "ONSTART", ".ps1")
-| where timestamp > datetime(2025-10-01)
-| project timestamp, hostname, username, process_commandline
-| order by timestamp asc
-
-// Q6 & Q7: Correlate Phase 3 logins and DFS-GAMES-SRV tooling downloads
+          title: "03_trace_stolen_finance_creds.kql",
+          code: `// Verify whether the attacker ever succeeded on KibbleStash
 AuthenticationEvents
-| where src_ip startswith "103.72.90."
-| join kind=leftouter (Employees | project username, name, role, mfa_enabled) on username
-| project timestamp, hostname, src_ip, username, name, mfa_enabled, result
+| where hostname =~ "KibbleStash"
+| where result == "Successful Login"
+| project timestamp, src_ip, username, description
+
+// Pivot on the stolen browser DB filenames across ALL compromised hosts
+ProcessEvents
+| where process_commandline has_any ("stolen_browser_creds", "stolen_chrome_creds")
+| join kind=inner (Employees | project username, name, role) on username
+| project timestamp, hostname, username, name, role, process_commandline
 | order by timestamp asc`
+        },
+        {
+          type: "p",
+          text: "Running that second query across all four infected machines solves the puzzle: on `2025-08-13 06:27:38Z`, on **`GEK5-LAPTOP`** (owned by Game Currency Analyst **Michael Piercy**, `mipiercy`), PowerShell parsed `C:\\Windows\\Temp\\stolen_browser_creds.sqlite` and printed `Found credentials for: FINANCE-SRV\\finance_admin`. Because `FINANCE-SRV` had no MFA blocking `185.210.94.1`, the attacker walked right in at **`2025-08-14T06:24:06Z`** and exfiltrated `Finance_Exports.zip`."
         }
       ]
     },
     {
-      id: "answer-key-and-takeaways",
-      heading: "05. Complete Answer Key & Defensive Takeaways",
+      id: "hunting-the-goal-shift",
+      heading: "04. When the Intel Runs Dry: Hunting the Goal Shift",
+      blocks: [
+        {
+          type: "p",
+          text: "Here is where most analysts stop, and where the real hunt begins. After mid-August, every indicator from the threat intel report goes completely quiet. Did ObsidianPossum pack up after stealing `Finance_Exports.zip`, or did they switch infrastructure and objectives because `KibbleStash` blocked them?"
+        },
+        {
+          type: "p",
+          text: "Instead of waiting for new IOCs, we test three behavioral hypotheses in sequence:"
+        },
+        {
+          type: "p",
+          text: "**Hypothesis 1: Re-check the 4 compromised August accounts for late activity.** If the studio never rotated passwords for `samuina`, `rofriedman`, `mipiercy`, and `mawalters`, the actor still holds valid keys. Querying `AuthenticationEvents` for those usernames in September through November immediately catches **`rofriedman`** logging into **`ASST-MGMT-1000`** on `2025-10-08 06:24:57Z` from a brand-new IP (`103.72.90.41`). Inspecting `ProcessEvents` on `ASST-MGMT-1000` shows PowerShell copying **`plaintextcreds.txt`** off `C:\\Users\\Public\\Desktop\\` and posting it to a new domain: **`kb-update-tools.org`**."
+        },
+        {
+          type: "p",
+          text: "**Hypothesis 2: Pivot on the new subnet (`103.72.90.*`) joined with employee MFA status.** Now that we have `103.72.90.41` (and `PassiveDns` links `kb-update-tools.org` to `103.72.90.42`), checking every login attempt from `103.72.90.*` shows the attacker testing their newly stolen `plaintextcreds.txt` list against `KibbleStash`, `DC-01`, and **`DFS-GAMES-SRV`**. Charlene Patterson (`chpatterson`) stopped them because MFA was enabled on her account, whereas Build/Deployment Engineer **Barry Shmelly** (`bashmelly`, MFA disabled) let them straight onto **`DFS-GAMES-SRV`** on `2025-11-03 01:38:48Z`."
+        },
+        {
+          type: "code",
+          language: "kql",
+          title: "04_hypothesis_driven_goal_shift.kql",
+          code: `// Hypothesis 1: Check August victims for later logins (credential reuse)
+AuthenticationEvents
+| where username in ("samuina", "rofriedman", "mipiercy", "mawalters")
+| where timestamp > datetime(2025-09-01)
+| order by timestamp asc
+
+// Hypothesis 2: Pivot on the new attacker subnet + check who lacks MFA
+AuthenticationEvents
+| where src_ip startswith "103.72.90."
+| join kind=leftouter (Employees | project username, name, role, mfa_enabled) on username
+| project timestamp, hostname, src_ip, username, name, mfa_enabled, result
+| order by timestamp asc
+
+// Hypothesis 3: Inspect what they ran once inside DFS-GAMES-SRV
+ProcessEvents
+| where hostname == "DFS-GAMES-SRV" and timestamp > datetime(2025-11-01)
+| project timestamp, username, parent_process_name, process_name, process_commandline
+| order by timestamp asc`
+        },
+        {
+          type: "p",
+          text: "**Hypothesis 3: Check `DFS-GAMES-SRV` for persistence, credential dumping, and impact.** Once on `DFS-GAMES-SRV`, the actor's goal completely shifted from finance to game IP and disruption. They dumped LSASS with `comsvcs.dll` (`lsass.dmp`), exported `SAM` and `SYSTEM` hives, installed an `ONSTART` scheduled task running **`game_service_monitor.ps1`**, exfiltrated `GameKeys.json` and `ReleaseCreds.json` to `kb-update-tools.org`, and finally staged `death_lock.exe` in `C:\\Windows\\Temp\\`."
+        }
+      ]
+    },
+    {
+      id: "timeline-and-lessons",
+      heading: "05. Intrusion Timeline & Defensive Takeaways",
       blocks: [
         {
           type: "table",
-          headers: ["Challenge", "Question Summary", "Verified Answer"],
+          headers: ["Phase", "Window (UTC)", "Key Host(s)", "What Happened"],
           rows: [
-            [
-              "S1 Q1 / Q2 / Q6",
-              "Workshop checkpoints",
-              "`press_start`, `ready_to_hunt`, `follow-the-trail`"
-            ],
-            ["S1 Q3", "First host with beaconing implant", "`RDVX-LAPTOP`"],
-            ["S1 Q4", "External IP authenticating internally", "`185.210.94.1`"],
-            ["S1 Q5", "File exfiltrated via curl", "`Finance_Exports.zip`"],
-            ["S2 Q1", "First phishing email subject", "`[EXTERNAL] Urgent: Build Server Credential Alert`"],
-            ["S2 Q2", "Total phishing emails sent", "`9`"],
-            ["S2 Q3", "Employees who opened attachment", "`4`"],
-            ["S2 Q4", "Domain hosting PowerShell payload", "`devtelemetrysync.org`"],
-            ["S2 Q5", "KibbleStash IPC$ share password", "`d34tHC0n2025`"],
-            ["S2 Q6", "Stolen browser credentials drop path", "`C:\\Windows\\Temp`"],
-            ["S2 Q7", "Successful logins to KibbleStash", "`0`"],
-            ["S2 Q8", "Timestamp of FINANCE-SRV login", "`2025-08-14T06:24:06Z`"],
-            ["S2 Q9", "Employee whose device leaked finance_admin", "`Michael Piercy`"],
-            [
-              "S2 Q10 / S3 Q1 / Q2 / Q8",
-              "Section checkpoints",
-              "`playing_possum`, `time_to_hunt`, `gonna_bag_me_a_possum`, `possum_is_now_dead`"
-            ],
-            ["S3 Q3", "Hostname with desktop passwords", "`ASST-MGMT-1000`"],
-            ["S3 Q4", "Filename containing leftover passwords", "`plaintextcreds.txt`"],
-            ["S3 Q5", "Persistence script on final target", "`game_service_monitor.ps1`"],
-            ["S3 Q6", "Compromised employee on final target", "`Barry Shmelly`"],
-            ["S3 Q7", "Phase 3 tooling & exfil domain", "`kb-update-tools.org`"]
+            ["Initial Phish", "2025-08-11 to 08-15", "4 workstations (`RDVX-LAPTOP` first)", "9 spearphish emails sent; 4 users opened `.docx` lures downloading `inout_beacon_monitor.exe` from `devtelemetrysync.org`"],
+            ["Cred Theft & Pivot", "2025-08-12 to 08-14", "`RDVX-LAPTOP`, `GEK5-LAPTOP`, `FINANCE-SRV`", "KibbleStash `IPC$` failed (`d34tHC0n2025`); stolen browser DB on `GEK5-LAPTOP` yielded `finance_admin`, enabling `Finance_Exports.zip` exfil via `185.210.94.1`"],
+            ["Dormancy & Reuse", "2025-10-08", "`ASST-MGMT-1000`", "After 2 months quiet, `103.72.90.41` reused `rofriedman` and stole `C:\\Users\\Public\\Desktop\\plaintextcreds.txt`"],
+            ["Goal Shift & Staging", "2025-11-03 to 11-06", "`DFS-GAMES-SRV`", "`103.72.90.42` logged in as `bashmelly` (no MFA), dumped LSASS/SAM, added `game_service_monitor.ps1` persistence, stole `GameKeys.json` to `kb-update-tools.org`, and staged `death_lock.exe`"]
           ]
         },
         {
           type: "callout",
           variant: "tip",
-          label: "DEFENSIVE TAKEAWAY",
-          text: "Three controls would have broken this entire chain: enforcing MFA on every employee and build engineer (blocking both Michael Piercy and Barry Shmelly credential reuse), rotating any credentials on hosts touched by `inout_beacon_monitor.exe` in August, and eliminating `plaintextcreds.txt` from shared desktop folders."
+          label: "LESSONS FOR DEFENDERS",
+          text: "Three boring fixes break this whole chain: (1) require MFA on every account, especially build engineers (notice how MFA saved `chpatterson` while no-MFA `bashmelly` cost the build server); (2) force password resets on every user whose host ran an implant, not just the server that lost data; and (3) hunt for `plaintextcreds.txt` and `comsvcs.dll` MiniDump behavior proactively instead of relying only on last month's IOCs."
         }
       ]
     }

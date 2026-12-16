@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
@@ -38,8 +38,6 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a href="#/" class="brand" aria-label="pL1 Home">
@@ -49,18 +47,18 @@
             <circle cx="16" cy="15" r="2.6" fill="#60a5fa" />
           </svg>
         </span>
-        <span class="brand-handle">pL1</span>
+        <span>pL1</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#/" class="nav-link" data-route="home">Posts</a>
-        <a href="#/about" class="nav-link" data-route="about">About</a>
+        <a href="#/" class="nav-link" data-route="home">posts</a>
+        <a href="#/about" class="nav-link" data-route="about">about</a>
         <a
           href="https://www.linkedin.com/in/jeanchristopheauclair/"
           target="_blank"
           rel="noopener noreferrer"
           class="nav-link"
-        >LinkedIn &#8599;</a>
+        >linkedin &#8599;</a>
       </nav>
     </div>
   </header>
@@ -76,21 +74,14 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="gothic-divider" aria-hidden="true">
-        <span></span>
-        <span class="divider-glyph">&#10022; &#8224; &#10022;</span>
-        <span></span>
-      </div>
-      <div class="footer-row">
-        <span class="footer-brand">pL1 // Internal &amp; Behavioral Threats Research</span>
-        <a
-          href="https://www.linkedin.com/in/jeanchristopheauclair/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-link"
-        >LinkedIn &#8599;</a>
-      </div>
+    <div class="container footer-row">
+      <span class="footer-brand">pL1 // internal &amp; behavioral threats</span>
+      <a
+        href="https://www.linkedin.com/in/jeanchristopheauclair/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+      >linkedin &#8599;</a>
     </div>
   </footer>
 </body>

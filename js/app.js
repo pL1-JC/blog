@@ -161,12 +161,13 @@
       ? posts
           .map(
             (post) => `
-              <article class="post-item">
+              <article class="post-row">
                 <div class="post-meta-row">
+                  <span>${escapeHtml(post.date)}</span>
                   <div class="card-badges">
                     ${renderCategoryBadges(post)}
                   </div>
-                  <span class="card-date">${escapeHtml(post.date)} &bull; ${escapeHtml(post.readTime)}</span>
+                  <span>${escapeHtml(post.readTime)}</span>
                 </div>
                 <h3 class="card-title">
                   <a href="#/post/${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a>
@@ -195,7 +196,7 @@
 
     return `
       <div class="container">
-        <section class="hero-minimal" aria-label="Introduction">
+        <section class="hero-banner" aria-label="Introduction">
           <div class="banner-scroll">
             <div class="ascii" role="img" aria-label="pL1">${escapeHtml(asciiBanner)}</div>
           </div>
@@ -205,14 +206,14 @@
         </section>
 
         <div class="list-header">
-          <h2 class="section-title"><span class="slash">//</span> Dispatches</h2>
-          <div class="filter-pills" role="group" aria-label="Filter posts by category">
+          <h2 class="section-title">posts</h2>
+          <div class="filter-bar" role="group" aria-label="Filter posts by category">
             ${categories
               .map(
                 (cat) => `
                   <button
                     type="button"
-                    class="pill-btn ${state.categoryFilter === cat ? "is-active" : ""}"
+                    class="filter-btn ${state.categoryFilter === cat ? "is-active" : ""}"
                     data-filter-cat="${escapeHtml(cat)}"
                   >${escapeHtml(cat)}</button>
                 `
@@ -299,10 +300,10 @@
 
     return `
       <div class="container">
-        <a href="#/" class="article-back">&larr; Back to Posts</a>
+        <a href="#/" class="article-back">&larr; all posts</a>
 
         <article>
-          <header class="article-header">
+          <header class="article-head">
             <div class="card-badges">
               ${renderCategoryBadges(post)}
               ${mitreHtml}
@@ -310,7 +311,7 @@
             <h1 class="article-title">${escapeHtml(post.title)}</h1>
             <p class="article-subtitle">${formatProse(post.subtitle)}</p>
             <div class="article-meta-line">
-              By ${escapeHtml(DATA.profile.handle)} &bull; ${escapeHtml(post.date)} &bull; ${escapeHtml(post.readTime)}
+              ${escapeHtml(DATA.profile.handle)} &middot; ${escapeHtml(post.date)} &middot; ${escapeHtml(post.readTime)}
             </div>
           </header>
 
@@ -321,20 +322,14 @@
               <div>
                 ${
                   prevPost
-                    ? `<a class="post-nav-card" href="#/post/${encodeURIComponent(prevPost.slug)}">
-                         <span class="post-nav-dir">&larr; NEWER</span>
-                         <span class="post-nav-title">${escapeHtml(prevPost.title)}</span>
-                       </a>`
+                    ? `<a class="post-nav-link" href="#/post/${encodeURIComponent(prevPost.slug)}">&larr; ${escapeHtml(prevPost.title)}</a>`
                     : ""
                 }
               </div>
               <div>
                 ${
                   nextPost
-                    ? `<a class="post-nav-card" href="#/post/${encodeURIComponent(nextPost.slug)}">
-                         <span class="post-nav-dir">OLDER &rarr;</span>
-                         <span class="post-nav-title">${escapeHtml(nextPost.title)}</span>
-                       </a>`
+                    ? `<a class="post-nav-link" href="#/post/${encodeURIComponent(nextPost.slug)}">${escapeHtml(nextPost.title)} &rarr;</a>`
                     : ""
                 }
               </div>
@@ -352,17 +347,17 @@
     return `
       <div class="container">
         <div class="list-header">
-          <h2 class="section-title"><span class="slash">//</span> About ${escapeHtml(p.handle)}</h2>
+          <h2 class="section-title">about</h2>
         </div>
 
-        <section class="about-card">
+        <section class="about-body">
           ${introHtml}
           <a
             href="${escapeHtml(safeExternalUrl(p.linkedin))}"
             target="_blank"
             rel="noopener noreferrer"
             class="btn"
-          >LinkedIn &#8599;</a>
+          >linkedin &#8599;</a>
         </section>
       </div>
     `;
@@ -390,20 +385,6 @@
     document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
       link.classList.toggle("is-active", link.dataset.route === target);
     });
-  }
-
-  function updateReadingProgress() {
-    const bar = document.getElementById("reading-progress");
-    if (!bar) return;
-    const route = parseRoute();
-    if (route.name !== "post") {
-      bar.style.width = "0%";
-      return;
-    }
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-    bar.style.width = pct.toFixed(1) + "%";
   }
 
   function fallbackCopy(text, onSuccess) {
@@ -468,8 +449,6 @@
         render();
       });
     });
-
-    updateReadingProgress();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -477,7 +456,6 @@
       window.scrollTo({ top: 0, behavior: "instant" });
       render();
     });
-    window.addEventListener("scroll", updateReadingProgress, { passive: true });
     render();
   });
 })();
