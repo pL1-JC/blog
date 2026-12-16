@@ -5,7 +5,14 @@
 (function () {
   "use strict";
 
-  const DATA = window.PL1_DATA || { profile: {}, posts: [] };
+  const DATA = {
+    profile: window.PL1_PROFILE || (window.PL1_DATA && window.PL1_DATA.profile) || {},
+    posts: (
+      Array.isArray(window.PL1_POSTS)
+        ? window.PL1_POSTS.slice()
+        : ((window.PL1_DATA && window.PL1_DATA.posts) || []).slice()
+    ).sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+  };
 
   const state = {
     categoryFilter: "ALL"
