@@ -2,7 +2,7 @@
  * Post: DefCon 2023 Write-Up: MCJ Walker, An Impossible Identity Crisis
  */
 window.PL1_POSTS.push({
-  slug: "defcon2023-writeup-impossible-identity-crisis.js",
+  slug: "defcon2023-writeup-impossible-identity-crisis",
   title: "DefCon 2023 Write-Up: An Impossible Identity Crisis",
   subtitle: "Full walkthrough of the DEF CON 2023 KC7 expert module: unwinding a 164-host BitLocker ransomware wave and a stealth password-spray espionage intrusion in parallel.",
   date: "2026-12-15",
