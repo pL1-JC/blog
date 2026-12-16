@@ -5,7 +5,7 @@ window.PL1_POSTS.push({
   slug: "obsidianpossum-investigation-writeup",
   title: "Hunting an APT across a game studio",
   subtitle: "A full walkthrough of the OBSIDIANPOSSUM investigation, from intel-driven quick wins to catching a mid-intrusion goal shift with KQL.",
-  date: "2026-12-15",
+  date: "2026-08-28",
   readTime: "14 min read",
   category: "THREAT HUNTING",
   mitre: ["T1566.001", "T1059.001", "T1555.003", "T1021.002", "T1053.005", "T1041"],
