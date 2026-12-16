@@ -9,7 +9,7 @@ window.PL1_POSTS.push({
   readTime: "18 min read",
   category: ["THREAT HUNTING", "WRITE-UP"],
   mitre: ["T1566.002", "T1110.003", "T1003.001", "T1003.003", "T1053.005", "T1486"],
-  summary: "Complete tracing of a 336-email BitLocker ransomware campaign alongside a Volt Typhoon-style Domain Admin and R&D exfiltration intrusion.  This challenge is rated `Don't Bother` and is expected to take 10h+ hours to solve for an experienced analyst.",
+  summary: "Complete tracing of a 336-email BitLocker ransomware campaign alongside a Volt Typhoon-style Domain Admin and R&D exfiltration intrusion. This challenge's difficulty is `Don't Bother` and is expected to take 10h+ hours to solve for an experienced analyst.",
   sections: [
     {
       id: "scenario-and-kql-warmup",
