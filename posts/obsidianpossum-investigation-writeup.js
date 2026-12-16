@@ -7,7 +7,7 @@ window.PL1_POSTS.push({
   subtitle: "A full walkthrough of the OBSIDIANPOSSUM investigation, from intel-driven quick wins to catching a mid-intrusion goal shift with KQL.",
   date: "2026-08-28",
   readTime: "14 min read",
-  category: "THREAT HUNTING",
+  category: ["THREAT HUNTING", "WRITE-UP"],
   mitre: ["T1566.001", "T1059.001", "T1555.003", "T1021.002", "T1053.005", "T1041"],
   summary: "Complete hunt activities from tracing spearphishing to browser credential theft, exfiltration and a silent pivot onto DFS-GAMES-SRV.",
   sections: [

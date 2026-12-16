@@ -122,8 +122,26 @@
     if (upper.includes("INSIDER")) return "badge-insider";
     if (upper.includes("HUNT")) return "badge-hunt";
     if (upper.includes("DETECTION")) return "badge-det";
+    if (upper.includes("WRITE")) return "badge-writeup";
     if (upper.includes("RANDOM")) return "badge-random";
     return "badge-re";
+  }
+
+  function getPostCategories(post) {
+    const raw = post.categories !== undefined ? post.categories : post.category;
+    if (Array.isArray(raw)) {
+      return raw.map((c) => String(c || "").trim()).filter(Boolean);
+    }
+    if (typeof raw === "string" && raw.trim()) {
+      return [raw.trim()];
+    }
+    return [];
+  }
+
+  function renderCategoryBadges(post) {
+    return getPostCategories(post)
+      .map((cat) => `<span class="badge ${badgeClassForCategory(cat)}">${escapeHtml(cat)}</span>`)
+      .join("");
   }
 
   // --------------------------------------------------------------------------
@@ -132,9 +150,11 @@
 
   function renderHomeView() {
     const p = DATA.profile;
-    const categories = ["ALL", "INSIDER THREAT", "DETECTIONS", "THREAT HUNTING", "RANDOM"];
+    const categories = ["ALL", "INSIDER THREAT", "DETECTIONS", "THREAT HUNTING", "WRITE-UP", "RANDOM"];
     const posts = DATA.posts.filter(
-      (post) => state.categoryFilter === "ALL" || post.category.toUpperCase() === state.categoryFilter
+      (post) =>
+        state.categoryFilter === "ALL" ||
+        getPostCategories(post).some((cat) => cat.toUpperCase() === state.categoryFilter)
     );
 
     const cardsHtml = posts.length
@@ -144,7 +164,7 @@
               <article class="post-item">
                 <div class="post-meta-row">
                   <div class="card-badges">
-                    <span class="badge ${badgeClassForCategory(post.category)}">${escapeHtml(post.category)}</span>
+                    ${renderCategoryBadges(post)}
                   </div>
                   <span class="card-date">${escapeHtml(post.date)} &bull; ${escapeHtml(post.readTime)}</span>
                 </div>
@@ -273,7 +293,7 @@
         <article>
           <header class="article-header">
             <div class="card-badges">
-              <span class="badge ${badgeClassForCategory(post.category)}">${escapeHtml(post.category)}</span>
+              ${renderCategoryBadges(post)}
               ${mitreHtml}
             </div>
             <h1 class="article-title">${escapeHtml(post.title)}</h1>
