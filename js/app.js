@@ -182,12 +182,23 @@
         </div>
       `;
 
+    const asciiBanner = [
+      "      ███        ████",
+      "      ███      ▄█████",
+      "████▄ ███         ███",
+      "██ ██ ███         ███",
+      "████▀ ████████    ███",
+      "██ ▒░ ▓▒░▓▒▒░▓    ▒▓░",
+      "▀▀ ░   ░  ░  ░    ░  ",
+      "░                    "
+    ].join("\n");
+
     return `
       <div class="container">
         <section class="hero-minimal" aria-label="Introduction">
-          <h1 class="hero-title">
-            <span class="handle-display">${escapeHtml(p.handle)}</span>
-          </h1>
+          <div class="banner-scroll">
+            <div class="ascii" role="img" aria-label="pL1">${escapeHtml(asciiBanner)}</div>
+          </div>
           <p class="hero-subtitle">
             ${escapeHtml(p.headline)}
           </p>

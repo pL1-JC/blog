@@ -203,7 +203,7 @@ pre {
    ========================================================================== */
 
 .hero-minimal {
-  padding: 1.9rem 2rem;
+  padding: 1.75rem 1.75rem 1.85rem;
   margin-bottom: 2.25rem;
   background: linear-gradient(155deg, rgba(8, 18, 38, 0.96), rgba(3, 6, 16, 0.98));
   border: 1px solid var(--border-hairline);
@@ -211,31 +211,27 @@ pre {
   border-radius: var(--radius-md);
 }
 
-.hero-title {
-  margin: 0 0 0.55rem;
-  line-height: 1.1;
+.banner-scroll {
+  overflow-x: auto;
+  padding: 0.25rem 0 0.85rem;
 }
 
-.handle-display {
-  display: inline-block;
-  font-family: var(--font-handle);
-  font-size: clamp(2.2rem, 5vw, 3.1rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-bone);
-  text-shadow: 0 0 24px rgba(79, 142, 247, 0.4);
-}
-
-.handle-display::after {
-  content: "_";
-  color: var(--accent-blue-bright);
-  margin-left: 0.08em;
+.ascii {
+  font: clamp(12px, 2.5vw, 16px)/1.0 var(--font-mono);
+  letter-spacing: 0;
+  white-space: pre;
+  text-align: center;
+  color: #a9c4ff;
+  min-width: max-content;
+  margin: 0 auto;
+  text-shadow: 0 0 20px rgba(79, 142, 247, 0.45);
 }
 
 .hero-subtitle {
-  margin: 0;
+  margin: 0.35rem auto 0;
+  text-align: center;
   color: var(--text-ash);
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   max-width: 58ch;
 }
 
