@@ -10,7 +10,7 @@ window.PL1_POSTS.push({
   subtitle: "One-sentence summary of what this post covers.",
   date: "2026-12-20",
   readTime: "6 min read",
-  category: ["INSIDER THREAT", "DETECTIONS"], // string or array: INSIDER THREAT | DETECTIONS | THREAT HUNTING | WRITE-UP | RANDOM
+  category: ["THREAT HUNTING", "WRITE-UP"], // string or array: WRITE-UP | THREAT HUNTING | CTF | REVERSE | RANDOM
   mitre: ["T1074.001"],
   summary: "Short preview shown on the homepage post list.",
   sections: [

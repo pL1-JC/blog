@@ -7,7 +7,7 @@ window.PL1_POSTS.push({
   subtitle: "Why static DLP alerts miss slow-burn internal threats, and how to catch archive staging, rclone/CLI cloud sync, and 30-day behavioral baseline deviations.",
   date: "2026-11-18",
   readTime: "10 min read",
-  category: "INSIDER THREAT",
+  category: "THREAT HUNTING",
   mitre: ["T1074.001", "T1560.001", "T1567.002", "T1052.001"],
   summary: "Departing or compromised insiders rarely trip keyword DLP policies. Here is how to model multi-step staging behavior, from bulk SharePoint downloads to encrypted archive creation and unsanctioned cloud sync.",
   sections: [

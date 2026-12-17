@@ -284,8 +284,9 @@ pre {
 }
 
 .badge-re {
-  color: #93c5fd;
-  border-color: #294d85;
+  color: #e2e8f0;
+  border-color: #475569;
+  background: #000000;
 }
 
 .badge-det {
@@ -312,6 +313,12 @@ pre {
   color: #f87171;
   border-color: #7f1d1d;
   background: #1a0a0d;
+}
+
+.badge-ctf {
+  color: #d6a676;
+  border-color: #7c4a1d;
+  background: #1c1108;
 }
 
 .badge-mitre {
@@ -492,6 +499,30 @@ pre {
 
 .data-table tr:last-child td {
   border-bottom: none;
+}
+
+.article-figure {
+  margin: 1.25rem 0;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.article-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 520px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+.article-caption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
 }
 
 /* Code Blocks */

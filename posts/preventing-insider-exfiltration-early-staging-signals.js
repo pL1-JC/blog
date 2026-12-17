@@ -7,7 +7,7 @@ window.PL1_POSTS.push({
   subtitle: "Waiting for sensitive data to cross the perimeter is too late. Catching weird file renames, extension changes, and local staging lets you intervene before loss occurs.",
   date: "2026-12-12",
   readTime: "8 min read",
-  category: "INSIDER THREAT",
+  category: "THREAT HUNTING",
   mitre: ["T1036.008", "T1074.001", "T1027", "T1567"],
   summary: "Before an insider exfiltrates data, they almost always leave pre-exfil footprints, renaming spreadsheets to .jpg or .txt, stripping file names, or staging copies in local folders. Here is how to turn those at-risk behaviors into preventive guardrails.",
   sections: [

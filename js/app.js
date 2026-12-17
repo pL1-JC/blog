@@ -31,6 +31,20 @@
     }
   }
 
+  function safeImageSrc(src) {
+    const raw = String(src || "").trim();
+    if (!raw || /^\/\//.test(raw)) return "";
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+      try {
+        const parsed = new URL(raw);
+        return parsed.protocol === "https:" ? parsed.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+    return raw;
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -123,6 +137,7 @@
     if (upper.includes("HUNT")) return "badge-hunt";
     if (upper.includes("DETECTION")) return "badge-det";
     if (upper.includes("WRITE")) return "badge-writeup";
+    if (upper.includes("CTF")) return "badge-ctf";
     if (upper.includes("RANDOM")) return "badge-random";
     return "badge-re";
   }
@@ -150,7 +165,7 @@
 
   function renderHomeView() {
     const p = DATA.profile;
-    const categories = ["ALL", "WRITE-UP", "THREAT HUNTING", "INSIDER THREAT", "DETECTIONS", "RANDOM"];
+    const categories = ["ALL", "WRITE-UP", "THREAT HUNTING", "CTF", "REVERSE", "RANDOM"];
     const posts = DATA.posts.filter(
       (post) =>
         state.categoryFilter === "ALL" ||
@@ -266,6 +281,20 @@
     }
     if (block.type === "code") {
       return renderCodeBlock(block.code, block.language, block.title);
+    }
+    if (block.type === "image") {
+      const safeSrc = safeImageSrc(block.src);
+      if (!safeSrc) return "";
+      const alt = escapeHtml(block.alt || "");
+      const caption = block.caption
+        ? `<figcaption class="article-caption">${formatProse(block.caption)}</figcaption>`
+        : "";
+      return `
+        <figure class="article-figure">
+          <img src="${escapeHtml(safeSrc)}" alt="${alt}" loading="lazy" />
+          ${caption}
+        </figure>
+      `;
     }
     return "";
   }
