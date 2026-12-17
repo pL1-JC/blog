@@ -17,7 +17,7 @@ window.PL1_POSTS.push({
       blocks: [
         {
           type: "p",
-          text: "KC7's **The Valdoria Heist: A Financial Thriller** (`BankOfValdoria` database, covering `2026-01-10` through `2026-02-01` across 150 employees, 15 servers, and 151 workstations) drops you into an unguided investigation with zero step-by-step hints. Even the `ALittleHelp` reference table is incomplete and still mentions two legacy table names (`Hosts` and `OutboundNetworkEvents`) that do not exist in this cluster."
+          text: "KC7's **The Valdoria Heist** drops you into the `BankOfValdoria` database, covering 150 employees, 15 servers, and 151 workstations."
         },
         {
           type: "p",
