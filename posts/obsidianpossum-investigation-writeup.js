@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "starting-with-intel",
-      heading: "01. Starting With Intel (and Knowing Where Intel Stops)",
+      heading: "01. Starting with intel (and knowing where intel stops)",
       blocks: [
         {
           type: "p",
@@ -45,7 +45,7 @@ ProcessEvents
         },
         {
           type: "p",
-          text: "Those three queries immediately establish our baseline timeline. First, `inout_beacon_monitor.exe` ran on **`RDVX-LAPTOP`** (`samuina`) at `2025-08-11 09:22:51Z`, before showing up on three more workstations (`MRZK-MACHINE`, `GEK5-LAPTOP`, and `MNKI-DESKTOP`). Second, `185.210.94.1` logged directly into **`FINANCE-SRV`** as `finance_admin` on `2025-08-14 06:24:06Z`. Third, minutes before that login (`06:17:30Z`), the attacker bundled `HighValueTransactions.csv` and `Quarterly_Summary.xlsx` into **`Finance_Exports.zip`** and pushed it out via `curl -T` to `HambulgelerHustler.cn`."
+          text: "Those three queries immediately establish our timeline. First, `inout_beacon_monitor.exe` ran on **`RDVX-LAPTOP`** (`samuina`) at `2025-08-11 09:22:51Z`, before showing up on three more workstations (`MRZK-MACHINE`, `GEK5-LAPTOP`, and `MNKI-DESKTOP`). Second, `185.210.94.1` logged directly into **`FINANCE-SRV`** as `finance_admin` on `2025-08-14 06:24:06Z`. Third, minutes before that login (`06:17:30Z`), the attacker bundled `HighValueTransactions.csv` and `Quarterly_Summary.xlsx` into **`Finance_Exports.zip`** and pushed it out via `curl -T` to `HambulgelerHustler.cn`."
         },
         {
           type: "callout",
@@ -57,7 +57,7 @@ ProcessEvents
     },
     {
       id: "working-backward-phishing",
-      heading: "02. Working Backward to Initial Access",
+      heading: "02. Working backwards to the initial access",
       blocks: [
         {
           type: "p",
@@ -65,7 +65,7 @@ ProcessEvents
         },
         {
           type: "p",
-          text: "A common mistake here is only querying for `sender == \"plasterconfiscating@yahoo.com\"`. Attackers rotate burner webmail accounts across waves. Instead, pivot on the **attachment names and lure link domains** you just found inside that first email. Doing that reveals **9** phishing emails sent across three different senders (`yahoo.com`, `protonmail.com`, `hotmail.com`) to five employees."
+          text: "A common mistake here is only querying for `sender == \"plasterconfiscating@yahoo.com\"`. Attackers rotate burner email accounts across waves. Instead, pivot on the **attachment names and lure link domains** you just found inside that first email. Doing that reveals **9** phishing emails sent across three different senders (`yahoo.com`, `protonmail.com`, `hotmail.com`) to five employees."
         },
         {
           type: "code",
@@ -92,7 +92,7 @@ ProcessEvents
     },
     {
       id: "kibblestash-dead-end-to-finance",
-      heading: "03. The Dead End on KibbleStash and the Side-Door to Finance",
+      heading: "03. The dead end (and the side-door)",
       blocks: [
         {
           type: "p",
@@ -127,7 +127,7 @@ ProcessEvents
     },
     {
       id: "hunting-the-goal-shift",
-      heading: "04. When the Intel Runs Dry: Hunting the Goal Shift",
+      heading: "04. When the intel no longer matches observed activity",
       blocks: [
         {
           type: "p",
@@ -139,11 +139,15 @@ ProcessEvents
         },
         {
           type: "p",
-          text: "**Hypothesis 1: Re-check the 4 compromised August accounts for late activity.** If the studio never rotated passwords for `samuina`, `rofriedman`, `mipiercy`, and `mawalters`, the actor still holds valid keys. Querying `AuthenticationEvents` for those usernames in September through November immediately catches **`rofriedman`** logging into **`ASST-MGMT-1000`** on `2025-10-08 06:24:57Z` from a brand-new IP (`103.72.90.41`). Inspecting `ProcessEvents` on `ASST-MGMT-1000` shows PowerShell copying **`plaintextcreds.txt`** off `C:\\Users\\Public\\Desktop\\` and posting it to a new domain: **`kb-update-tools.org`**."
+          text: "**Hypothesis 1:** Re-check the 4 compromised August accounts for late activity. If the studio never rotated passwords for `samuina`, `rofriedman`, `mipiercy`, and `mawalters`, the actor still holds valid keys. Querying `AuthenticationEvents` for those usernames in September through November immediately catches **`rofriedman`** logging into **`ASST-MGMT-1000`** on `2025-10-08 06:24:57Z` from a brand-new IP (`103.72.90.41`). Inspecting `ProcessEvents` on `ASST-MGMT-1000` shows PowerShell copying **`plaintextcreds.txt`** off `C:\\Users\\Public\\Desktop\\` and posting it to a new domain: **`kb-update-tools.org`**."
         },
         {
           type: "p",
-          text: "**Hypothesis 2: Pivot on the new subnet (`103.72.90.*`) joined with employee MFA status.** Now that we have `103.72.90.41` (and `PassiveDns` links `kb-update-tools.org` to `103.72.90.42`), checking every login attempt from `103.72.90.*` shows the attacker testing their newly stolen `plaintextcreds.txt` list against `KibbleStash`, `DC-01`, and **`DFS-GAMES-SRV`**. Charlene Patterson (`chpatterson`) stopped them because MFA was enabled on her account, whereas Build/Deployment Engineer **Barry Shmelly** (`bashmelly`, MFA disabled) let them straight onto **`DFS-GAMES-SRV`** on `2025-11-03 01:38:48Z`."
+          text: "**Hypothesis 2:** Pivot on the new subnet (`103.72.90.*`) joined with employee MFA status. Now that we have `103.72.90.41` (and `PassiveDns` links `kb-update-tools.org` to `103.72.90.42`), checking every login attempt from `103.72.90.*` shows the attacker testing their newly stolen `plaintextcreds.txt` list against `KibbleStash`, `DC-01`, and **`DFS-GAMES-SRV`**. Charlene Patterson (`chpatterson`) stopped them because MFA was enabled on her account, whereas Build/Deployment Engineer **Barry Shmelly** (`bashmelly`, MFA disabled) let them straight onto **`DFS-GAMES-SRV`** on `2025-11-03 01:38:48Z`."
+        },
+        {
+          type: "p",
+          text: "**Hypothesis 3:** Check `DFS-GAMES-SRV` for persistence, credential dumping, and impact. Once on `DFS-GAMES-SRV`, the actor's goal completely shifted from finance to game IP and disruption. They dumped LSASS with `comsvcs.dll` (`lsass.dmp`), exported `SAM` and `SYSTEM` hives, installed an `ONSTART` scheduled task running **`game_service_monitor.ps1`**, exfiltrated `GameKeys.json` and `ReleaseCreds.json` to `kb-update-tools.org`, and finally staged `death_lock.exe` in `C:\\Windows\\Temp\\`."
         },
         {
           type: "code",
@@ -168,15 +172,11 @@ ProcessEvents
 | project timestamp, username, parent_process_name, process_name, process_commandline
 | order by timestamp asc`
         },
-        {
-          type: "p",
-          text: "**Hypothesis 3: Check `DFS-GAMES-SRV` for persistence, credential dumping, and impact.** Once on `DFS-GAMES-SRV`, the actor's goal completely shifted from finance to game IP and disruption. They dumped LSASS with `comsvcs.dll` (`lsass.dmp`), exported `SAM` and `SYSTEM` hives, installed an `ONSTART` scheduled task running **`game_service_monitor.ps1`**, exfiltrated `GameKeys.json` and `ReleaseCreds.json` to `kb-update-tools.org`, and finally staged `death_lock.exe` in `C:\\Windows\\Temp\\`."
-        }
       ]
     },
     {
       id: "timeline-and-lessons",
-      heading: "05. Intrusion Timeline & Defensive Takeaways",
+      heading: "05. Timeline & Takeaways",
       blocks: [
         {
           type: "table",
@@ -184,7 +184,7 @@ ProcessEvents
           rows: [
             ["Initial Phish", "2025-08-11 to 08-15", "4 workstations (`RDVX-LAPTOP` first)", "9 spearphish emails sent; 4 users opened `.docx` lures downloading `inout_beacon_monitor.exe` from `devtelemetrysync.org`"],
             ["Cred Theft & Pivot", "2025-08-12 to 08-14", "`RDVX-LAPTOP`, `GEK5-LAPTOP`, `FINANCE-SRV`", "KibbleStash `IPC$` failed (`d34tHC0n2025`); stolen browser DB on `GEK5-LAPTOP` yielded `finance_admin`, enabling `Finance_Exports.zip` exfil via `185.210.94.1`"],
-            ["Dormancy & Reuse", "2025-10-08", "`ASST-MGMT-1000`", "After 2 months quiet, `103.72.90.41` reused `rofriedman` and stole `C:\\Users\\Public\\Desktop\\plaintextcreds.txt`"],
+            ["Silence & Reuse", "2025-10-08", "`ASST-MGMT-1000`", "After 2 months quiet, `103.72.90.41` reused `rofriedman` and stole `C:\\Users\\Public\\Desktop\\plaintextcreds.txt`"],
             ["Goal Shift & Staging", "2025-11-03 to 11-06", "`DFS-GAMES-SRV`", "`103.72.90.42` logged in as `bashmelly` (no MFA), dumped LSASS/SAM, added `game_service_monitor.ps1` persistence, stole `GameKeys.json` to `kb-update-tools.org`, and staged `death_lock.exe`"]
           ]
         },
