@@ -239,9 +239,13 @@
       const bodyHtml = Array.isArray(block.items) && block.items.length
         ? `<ul>${block.items.map((item) => `<li>${formatProse(item)}</li>`).join("")}</ul>`
         : `<p>${formatProse(block.text || "")}</p>`;
+      const labelHtml =
+        block.label === ""
+          ? ""
+          : `<span class="callout-label">${escapeHtml(block.label || "NOTE")}</span>`;
       return `
         <div class="callout callout-${variant}">
-          <span class="callout-label">${escapeHtml(block.label || "NOTE")}</span>
+          ${labelHtml}
           ${bodyHtml}
         </div>
       `;

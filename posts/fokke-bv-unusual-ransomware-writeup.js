@@ -1,9 +1,9 @@
 /**
- * Post: Ship Ahoy: Tracing a Ransomware Outbreak Back to a Citrix Bleed Access Broker
+ * Post: Tracing a ransomware outbreak back to a Citrix Bleed access broker
  */
 window.PL1_POSTS.push({
   slug: "fokke-bv-unusual-ransomware-writeup",
-  title: "Tracing a Ransomware Outbreak Back to a Citrix Bleed Access Broker",
+  title: "Tracing a ransomware outbreak back to a Citrix Bleed access broker",
   subtitle: "Why a ransomware investigation does not end at the Domain Controller: working backward from 83,000 encrypted files through an IAB handoff, noisy red herrings, and MFA-bypassing Citrix Bleed.",
   date: "2025-11-22",
   readTime: "16 min read",
@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "scoping-the-detonation",
-      heading: "01. Scoping the Detonation (and Cutting Through 166 Hosts of Noise)",
+      heading: "01. Scoping the detonation and cutting through noise",
       blocks: [
         {
           type: "p",
@@ -55,11 +55,11 @@ ProcessEvents
     },
     {
       id: "tracing-batch-to-dc-and-ewsi",
-      heading: "02. Tracing z0mbytes.bat Back to the Domain Controllers and Pivot Host",
+      heading: "02. Tracing z0mbytes.bat back to the DCs and pivot host",
       blocks: [
         {
           type: "p",
-          text: "Knowing `z0mbytes.bat` hit 166 endpoints almost simultaneously raises an obvious operational question: *where was it staged, and how did it roll out?* Querying `FileCreationEvents` for `z0mbytes.bat` points straight to **`DC_offices`** under account `IT_god_mode`. Reading `DC_offices` chronologically explains the entire deployment."
+          text: "Knowing `z0mbytes.bat` hit 166 endpoints almost simultaneously raises an obvious question: where was it staged, and how did it roll out? Querying `FileCreationEvents` for `z0mbytes.bat` points straight to **`DC_offices`** under account `IT_god_mode`. Reading `DC_offices` chronologically explains the entire deployment."
         },
         {
           type: "p",
@@ -92,7 +92,7 @@ AuthenticationEvents | where src_ip in (ips)`
     },
     {
       id: "missing-initial-access",
-      heading: "03. The Missing Initial Access (Dead Ends and the Month-Old Login)",
+      heading: "03. The missing initial access (dead ends and a month-old login)",
       blocks: [
         {
           type: "p",
@@ -126,7 +126,7 @@ AuthenticationEvents
     },
     {
       id: "citrix-bleed-iab",
-      heading: "04. Uncovering the Access Broker: Citrix Bleed, RAM Dumps & Service Masquerading",
+      heading: "04. Uncovering the access broker: Citrix Bleed and RAM dumps",
       blocks: [
         {
           type: "p",
@@ -166,7 +166,7 @@ ProcessEvents
     },
     {
       id: "timeline-and-lessons",
-      heading: "05. Two-Actor Timeline & Defensive Lessons",
+      heading: "05. Timeline and takeaways",
       blocks: [
         {
           type: "table",

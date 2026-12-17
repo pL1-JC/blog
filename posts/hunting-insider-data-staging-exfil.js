@@ -1,9 +1,9 @@
 /**
- * Post: Detecting Quiet Exfiltration: Behavioral Hunting for Insider Data Staging & Cloud Sync Abuse
+ * Post: Detecting quiet insider exfiltration and cloud sync abuse
  */
 window.PL1_POSTS.push({
   slug: "hunting-insider-data-staging-exfil",
-  title: "Detecting Quiet Exfiltration: Behavioral Hunting for Insider Data Staging & Cloud Sync Abuse",
+  title: "Detecting quiet insider exfiltration and cloud sync abuse",
   subtitle: "Why static DLP alerts miss slow-burn internal threats, and how to catch archive staging, rclone/CLI cloud sync, and 30-day behavioral baseline deviations.",
   date: "2026-11-18",
   readTime: "10 min read",
@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "why-dlp-misses",
-      heading: "01. Why Static DLP Misses Quiet Insiders",
+      heading: "01. Why static DLP misses quiet insiders",
       blocks: [
         {
           type: "p",
@@ -33,7 +33,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "behavioral-signals",
-      heading: "02. Behavioral Signals & Baseline Deviations",
+      heading: "02. Behavioral signals and baseline deviations",
       blocks: [
         {
           type: "p",
@@ -69,7 +69,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "insider-sigma-rule",
-      heading: "03. Sigma Rule: Archive Staging & Unsanctioned Cloud Sync",
+      heading: "03. Sigma rule: archive staging and unsanctioned cloud sync",
       blocks: [
         {
           type: "p",
@@ -130,7 +130,7 @@ level: medium`
     },
     {
       id: "insider-kql-baseline",
-      heading: "04. KQL Behavioral Baseline Hunt (30-Day Deviation)",
+      heading: "04. KQL baseline hunt (30-day deviation)",
       blocks: [
         {
           type: "p",

@@ -1,9 +1,9 @@
 /**
- * Post: Spotting Insider Sabotage Before It Detonates: Hunting Delayed Tasks, Destructive Scripts & Backup Destruction
+ * Post: Spotting insider sabotage before it detonates
  */
 window.PL1_POSTS.push({
   slug: "detecting-employee-sabotage-logic-bombs",
-  title: "Spotting Insider Sabotage Before It Detonates: Hunting Delayed Tasks, Destructive Scripts & Backup Destruction",
+  title: "Spotting insider sabotage before it detonates",
   subtitle: "How disgruntled employees stage post-departure logic bombs, purge cloud snapshots, and blind alerting, and the behavioral detections that catch them early.",
   date: "2026-12-04",
   readTime: "9 min read",
@@ -13,11 +13,11 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "sabotage-anatomy",
-      heading: "01. The Anatomy of Pre-Departure Sabotage",
+      heading: "01. How pre-departure sabotage usually plays out",
       blocks: [
         {
           type: "p",
-          text: "When an internal engineer, sysadmin, or DevOps operator turns hostile, they rarely drop noisy third-party malware. They already know where the crown jewels live, how change windows work, and which recovery vaults keep the business alive. Sabotage typically unfolds across two phases: **quietly weakening recovery/alerting**, followed by **planting a delayed trigger** tied to a calendar date or an inactive account condition."
+          text: "When an internal engineer, sysadmin, or DevOps operator turns hostile, they rarely drop noisy third-party malware. They already know where critical assets live, how change windows work, and which recovery vaults keep the business running. Sabotage typically unfolds across two phases: **quietly weakening recovery and alerting**, followed by **planting a delayed trigger** tied to a calendar date or an inactive account condition."
         },
         {
           type: "callout",
@@ -33,7 +33,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "sabotage-telemetry",
-      heading: "02. High-Signal Sabotage Telemetry",
+      heading: "02. High-signal sabotage telemetry",
       blocks: [
         {
           type: "table",
@@ -65,7 +65,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "sabotage-sigma",
-      heading: "03. Sigma Rule: Delayed Tasks & Destructive Shadow/Backup Commands",
+      heading: "03. Sigma rule: delayed tasks and backup wipe commands",
       blocks: [
         {
           type: "p",
@@ -127,7 +127,7 @@ level: high`
     },
     {
       id: "sabotage-kql",
-      heading: "04. KQL Hunt: Cloud Backup, Retention & Mass-Deletion Anomalies",
+      heading: "04. KQL hunt: cloud backup, retention, and mass-deletion anomalies",
       blocks: [
         {
           type: "p",

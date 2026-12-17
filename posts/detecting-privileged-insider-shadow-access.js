@@ -1,9 +1,9 @@
 /**
- * Post: Detecting Privileged Insider Abuse: Shadow Admin Accounts, Quiet ACL Backdoors & Audit Tampering
+ * Post: Detecting privileged insider abuse and shadow access
  */
 window.PL1_POSTS.push({
   slug: "detecting-privileged-insider-shadow-access",
-  title: "Detecting Privileged Insider Abuse: Shadow Admin Accounts, Quiet ACL Backdoors & Audit Tampering",
+  title: "Detecting privileged insider abuse and shadow access",
   subtitle: "When a malicious insider already holds administrative privileges, traditional perimeter alerts stay silent. Here is how to detect hidden delegation, rogue service-principal secrets, and log-clearing.",
   date: "2026-10-29",
   readTime: "9 min read",
@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "admin-keys-problem",
-      heading: "01. When the Adversary Already Holds Admin Keys",
+      heading: "01. When the adversary already holds admin keys",
       blocks: [
         {
           type: "p",
@@ -29,7 +29,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "shadow-access-signals",
-      heading: "02. Shadow Access & Track-Covering Signals",
+      heading: "02. Shadow access and track-covering signals",
       blocks: [
         {
           type: "table",
@@ -61,7 +61,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "sigma-audit-tampering",
-      heading: "03. Sigma Rule: Audit Log Clearing & Policy Suppression",
+      heading: "03. Sigma rule: audit log clearing and policy suppression",
       blocks: [
         {
           type: "p",
@@ -119,7 +119,7 @@ level: high`
     },
     {
       id: "kql-shadow-access",
-      heading: "04. KQL Detection: Rogue App Credentials & Silent Mailbox Delegation",
+      heading: "04. KQL detection: rogue app credentials and silent mailbox delegation",
       blocks: [
         {
           type: "p",

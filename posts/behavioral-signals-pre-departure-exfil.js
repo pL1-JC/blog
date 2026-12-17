@@ -1,9 +1,9 @@
 /**
- * Post: The 30-Day Departure Window: Correlating Multi-Signal Behavioral Risk Across Cloud, Email & Endpoint
+ * Post: Correlating pre-departure insider risk across cloud, email, and endpoint
  */
 window.PL1_POSTS.push({
   slug: "behavioral-signals-pre-departure-exfil",
-  title: "The 30-Day Departure Window: Correlating Multi-Signal Behavioral Risk Across Cloud, Email & Endpoint",
+  title: "Correlating pre-departure insider risk across cloud, email, and endpoint",
   subtitle: "No single weak signal proves malicious intent. Combining external auto-forwarding, personal webmail uploads, and after-hours USB writes surfaces the full story.",
   date: "2026-10-08",
   readTime: "8 min read",
@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "weak-signals-problem",
-      heading: "01. Why Single-Event Alerts Fail on Slow-Burn Insiders",
+      heading: "01. Why single-event alerts fail on slow-burn insiders",
       blocks: [
         {
           type: "p",
@@ -29,7 +29,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "composite-risk-table",
-      heading: "02. Composite Behavioral Risk Signals",
+      heading: "02. Composite behavioral risk signals",
       blocks: [
         {
           type: "table",
@@ -61,7 +61,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "usb-browser-sigma",
-      heading: "03. Sigma Rule: Unmanaged Browser Profile Launch & USB Staging",
+      heading: "03. Sigma rule: unmanaged browser profile launch and USB staging",
       blocks: [
         {
           type: "p",
@@ -119,7 +119,7 @@ level: low`
     },
     {
       id: "composite-kql",
-      heading: "04. KQL Hunt: Multi-Signal Behavioral Risk Scoring",
+      heading: "04. KQL hunt: multi-signal behavioral risk scoring",
       blocks: [
         {
           type: "p",

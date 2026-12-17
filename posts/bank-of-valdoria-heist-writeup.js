@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "starting-cold",
-      heading: "01. Starting Cold in a 6.9-Million-Row Dataset",
+      heading: "01. Starting cold in a 6.9 million row dataset",
       blocks: [
         {
           type: "p",
@@ -53,7 +53,7 @@ FileCreationEvents
     },
     {
       id: "cutting-through-noise",
-      heading: "02. Cutting Through Red Herrings and the Unowned Laptop Trap",
+      heading: "02. Cutting through noise and the unowned laptop trap",
       blocks: [
         {
           type: "p",
@@ -81,7 +81,7 @@ FileCreationEvents
     },
     {
       id: "initial-access-whd",
-      heading: "03. Rewinding to Initial Access: SolarWinds WHD and External Recon",
+      heading: "03. Working backwards to initial access on SolarWinds WHD",
       blocks: [
         {
           type: "p",
@@ -130,7 +130,7 @@ AuthenticationEvents
     },
     {
       id: "evasion-lateral-persistence",
-      heading: "04. Defense Evasion, PsExec Pivoting, and Hidden QEMU Persistence",
+      heading: "04. Defense evasion, PsExec pivoting, and hidden QEMU persistence",
       blocks: [
         {
           type: "p",
@@ -167,7 +167,7 @@ ProcessEvents
     },
     {
       id: "financial-theft-and-exfil",
-      heading: "05. Financial Target Discovery and Triple-Channel Exfiltration",
+      heading: "05. Financial target discovery and triple-channel exfiltration",
       blocks: [
         {
           type: "p",
@@ -206,7 +206,7 @@ ProcessEvents
     },
     {
       id: "ledger-and-detections",
-      heading: "06. Investigation Summary and Detection Takeaways",
+      heading: "06. Summary and detection takeaways",
       blocks: [
         {
           type: "p",

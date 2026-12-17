@@ -1,9 +1,9 @@
 /**
- * Post: Hunting Internal Snooping & Legitimate-Access Abuse: Catching Unauthorized Lookups on VIP, HR & Customer Records
+ * Post: Hunting internal snooping and legitimate-access abuse
  */
 window.PL1_POSTS.push({
   slug: "hunting-insider-snooping-database-abuse",
-  title: "Hunting Internal Snooping & Legitimate-Access Abuse: Catching Unauthorized Lookups on VIP, HR & Customer Records",
+  title: "Hunting internal snooping and legitimate-access abuse",
   subtitle: "The hardest insider problem: authorized employees using valid credentials to snoop on coworkers, VIPs, or customer databases, and how peer-group anomaly hunting exposes them.",
   date: "2026-08-22",
   readTime: "8 min read",
@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "authorized-abuse",
-      heading: "01. The Hardest Internal Threat: Authorized Access, Malicious Intent",
+      heading: "01. Authorized access with malicious intent",
       blocks: [
         {
           type: "p",
@@ -27,7 +27,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "snooping-hypotheses",
-      heading: "02. Behavioral Hypotheses for Access Abuse",
+      heading: "02. Behavioral hypotheses for access abuse",
       blocks: [
         {
           type: "table",
@@ -59,7 +59,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "snooping-kql",
-      heading: "03. KQL Hunt: Off-Hours & High-Read / Zero-Ticket Lookups",
+      heading: "03. KQL hunt: off-hours and high-read, zero-ticket lookups",
       blocks: [
         {
           type: "p",
@@ -90,7 +90,7 @@ AppRecordAudit_CL
     },
     {
       id: "peer-group-python",
-      heading: "04. Peer-Group Anomaly Scoring in Python (MAD / Robust Z-Score)",
+      heading: "04. Peer-group anomaly scoring in Python (MAD / robust z-score)",
       blocks: [
         {
           type: "p",

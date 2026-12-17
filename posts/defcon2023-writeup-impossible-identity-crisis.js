@@ -1,9 +1,9 @@
 /**
- * Post: DefCon 2023 Write-Up: MCJ Walker, An Impossible Identity Crisis
+ * Post: DefCon 2023 write-up: an impossible identity crisis
  */
 window.PL1_POSTS.push({
   slug: "defcon2023-writeup-impossible-identity-crisis",
-  title: "DefCon 2023 Write-Up: An Impossible Identity Crisis",
+  title: "DefCon 2023 write-up: an impossible identity crisis",
   subtitle: "Unwinding two overlapping intrusions at once: why loud BitLocker ransomware across 164 hosts was only half the story, and how behavioral KQL hunting uncovered a quiet Domain Admin compromise underneath.",
   date: "2026-12-15",
   readTime: "16 min read",
@@ -13,7 +13,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "two-adversaries-trap",
-      heading: "01. The Incident Response Trap: Two Adversaries at Once",
+      heading: "01. Two adversaries at once",
       blocks: [
         {
           type: "p",
@@ -27,7 +27,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "unwinding-bitlocker",
-      heading: "02. Unwinding the BitLocker Wave Back to Patient Zero",
+      heading: "02. Unwinding the BitLocker wave back to patient zero",
       blocks: [
         {
           type: "p",
@@ -35,7 +35,7 @@ window.PL1_POSTS.push({
         },
         {
           type: "p",
-          text: "The earliest host hit was **`XOGC-DESKTOP`**, owned by Warehouse Supervisor **Dan Haley** (`dahaley`, `10.10.2.24`). Now the question shifts: *how long were they on `XOGC-DESKTOP` before detonation?* Pulling all `ProcessEvents` and `FileCreationEvents` on `XOGC-DESKTOP` across the prior week reveals the entire pre-ransomware staging timeline."
+          text: "The earliest host hit was **`XOGC-DESKTOP`**, owned by Warehouse Supervisor **Dan Haley** (`dahaley`, `10.10.2.24`). Now the question shifts: how long were they on `XOGC-DESKTOP` before detonation? Pulling all `ProcessEvents` and `FileCreationEvents` on `XOGC-DESKTOP` across the prior week reveals the entire pre-ransomware staging timeline."
         },
         {
           type: "code",
@@ -64,7 +64,7 @@ ProcessEvents
     },
     {
       id: "scoping-phishing-infra",
-      heading: "03. Scoping the Phishing Infrastructure (Iterative Pivoting)",
+      heading: "03. Scoping the phishing infrastructure",
       blocks: [
         {
           type: "p",
@@ -72,7 +72,7 @@ ProcessEvents
         },
         {
           type: "p",
-          text: "The trick is **iterative pivoting** across different indicator types. First, check the email headers: `reply_to` is `org@yandex.com`, which jumps our victim scope from `17` employees to `115`. Next, extract every domain from the links inside those `org@yandex.com` emails (`parse_url(link).Host`), and search `Email` for *any* sender using those `9` domains (`134` employees across `9` subjects). Finally, take the least-used domain (`energy-power.net`), look up its IPs in `PassiveDns` (`205.189.134.79` and `220.179.84.178`), and pull all **12** co-hosted sibling domains."
+          text: "The trick is **iterative pivoting** across different indicator types. First, check the email headers: `reply_to` is `org@yandex.com`, which jumps our victim scope from `17` employees to `115`. Next, extract every domain from the links inside those `org@yandex.com` emails (`parse_url(link).Host`), and search `Email` for any sender using those `9` domains (`134` employees across `9` subjects). Finally, take the least-used domain (`energy-power.net`), look up its IPs in `PassiveDns` (`205.189.134.79` and `220.179.84.178`), and pull all **12** co-hosted sibling domains."
         },
         {
           type: "code",
@@ -103,7 +103,7 @@ PassiveDns
     },
     {
       id: "hunting-ghost-in-the-wire",
-      heading: "04. Hunting the Quiet Intrusion (Filtering Out Noise)",
+      heading: "04. Hunting the quiet intrusion underneath",
       blocks: [
         {
           type: "p",
@@ -136,15 +136,15 @@ ProcessEvents
     },
     {
       id: "dc-dump-lsass-and-spray",
-      heading: "05. Connecting the Dots: DC Dump, LSASS Theft, and Password Spray",
+      heading: "05. Connecting the dots: DC dump, LSASS theft, and password spray",
       blocks: [
         {
           type: "p",
-          text: "Once you find `ScooterEnergyResearch.zip` on four separate R&D Directors' machines, ask yourself: *how did the actor gain access to all four directors?* That usually points to a Domain Controller compromise. Checking `ProcessEvents` on `DOMAIN_CONTROLLER_01` confirms it immediately: at **`2323-07-30T15:29:43Z`**, **`teberry_domain_admin`** ran `ntdsutil \"ac i ntds \"ifm\" \"create full C:\\Windows\\Temp\\Ntds_dit\" q q` to dump Active Directory credentials."
+          text: "Once you find `ScooterEnergyResearch.zip` on four separate R&D Directors' machines, ask yourself how the actor got access to all four directors. That usually points to a Domain Controller compromise. Checking `ProcessEvents` on `DOMAIN_CONTROLLER_01` confirms it immediately: at **`2323-07-30T15:29:43Z`**, **`teberry_domain_admin`** ran `ntdsutil \"ac i ntds \"ifm\" \"create full C:\\Windows\\Temp\\Ntds_dit\" q q` to dump Active Directory credentials."
         },
         {
           type: "p",
-          text: "Here is a subtle trap when tracing credential theft: **where an account logged in from is not always where its password was stolen.** Checking `AuthenticationEvents` on `DOMAIN_CONTROLLER_01` shows `teberry_domain_admin` logged in via RDP from `10.10.3.98` (`9Z3U-DESKTOP`, owned by **`biharrell`**). Yet there was no LSASS dump on `9Z3U-DESKTOP`. To find where `teberry_domain_admin` was *harvested*, you join `Minidump` events against historical `domain_admin` logins. That points to **`XCMX-MACHINE`** (`jodrahota`): Teresa Berry had RDP'd onto that sales workstation back on `2323-06-11`, and the attackers dumped LSASS (`comsvc.dll, Minidump 552 C:\\Windows\\Temp\\host.dmp full`) there on `2323-07-26`."
+          text: "Here is a subtle trap when tracing credential theft: **where an account logged in from is not always where its password was stolen.** Checking `AuthenticationEvents` on `DOMAIN_CONTROLLER_01` shows `teberry_domain_admin` logged in via RDP from `10.10.3.98` (`9Z3U-DESKTOP`, owned by **`biharrell`**). Yet there was no LSASS dump on `9Z3U-DESKTOP`. To find where `teberry_domain_admin` was actually harvested, you join `Minidump` events against historical `domain_admin` logins. That points to **`XCMX-MACHINE`** (`jodrahota`): Teresa Berry had RDP'd onto that sales workstation back on `2323-06-11`, and the attackers dumped LSASS (`comsvc.dll, Minidump 552 C:\\Windows\\Temp\\host.dmp full`) there on `2323-07-26`."
         },
         {
           type: "code",

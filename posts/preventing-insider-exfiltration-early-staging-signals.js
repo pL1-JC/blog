@@ -1,9 +1,9 @@
 /**
- * Post: Preventing Insider Exfiltration Before It Happens: Spotting Extension Spoofing & Pre-Exfil Staging
+ * Post: Preventing insider exfiltration by spotting early staging signals
  */
 window.PL1_POSTS.push({
   slug: "preventing-insider-exfiltration-early-staging-signals",
-  title: "Preventing Insider Exfiltration Before It Happens: Spotting Extension Spoofing & Pre-Exfil Staging",
+  title: "Preventing insider exfiltration by spotting early staging signals",
   subtitle: "Waiting for sensitive data to cross the perimeter is too late. Catching weird file renames, extension changes, and local staging lets you intervene before loss occurs.",
   date: "2026-12-12",
   readTime: "8 min read",
@@ -13,15 +13,15 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "shift-left-prevention",
-      heading: "01. Shifting Left: From Post-Incident Forensics to Early Prevention",
+      heading: "01. Moving from post-incident forensics to early prevention",
       blocks: [
         {
           type: "p",
-          text: "Most insider threat programs focus heavily on **the moment of egress**, like an upload to personal cloud storage, an external email attachment, or a USB write. By the time an egress alert fires, sensitive intellectual property or customer data may already be outside your control. A stronger model shifts left to **pre-exfiltration staging and obfuscation**."
+          text: "Most insider threat programs focus heavily on **the moment of egress**, like an upload to personal cloud storage, an external email attachment, or a USB write. By the time an egress alert fires, sensitive intellectual property or customer data may already be outside your control. A stronger approach catches **pre-exfiltration staging and obfuscation** before that point."
         },
         {
           type: "p",
-          text: "When employees prepare to bypass DLP controls, they exhibit telltale friction-avoidance behaviors: renaming `Q4_Client_Roster.xlsx` to `notes.txt` or `wallpaper.jpg`, stripping sensitive prefixes across dozens of PDFs, or copying files into hidden staging folders before compressing them. Because these steps happen **before** data leaves the endpoint, spotting them early gives you time to apply adaptive blocks, step-up authentication, or an automated user nudge."
+          text: "When employees try to get around DLP controls, they usually leave obvious footprints: renaming `Q4_Client_Roster.xlsx` to `notes.txt` or `wallpaper.jpg`, stripping sensitive prefixes across dozens of PDFs, or copying files into hidden staging folders before compressing them. Because these steps happen **before** data leaves the endpoint, spotting them early gives you time to apply adaptive blocks, step-up authentication, or an automated user nudge."
         },
         {
           type: "callout",
@@ -33,7 +33,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "at-risk-behaviors",
-      heading: "02. At-Risk Pre-Exfiltration Behaviors & Preventive Actions",
+      heading: "02. At-risk pre-exfiltration behaviors and preventive actions",
       blocks: [
         {
           type: "table",
@@ -65,7 +65,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "rename-spoof-sigma",
-      heading: "03. Sigma Rule: Bulk Renaming & Sensitive Extension Spoofing",
+      heading: "03. Sigma rule: bulk renaming and extension spoofing",
       blocks: [
         {
           type: "p",
@@ -134,7 +134,7 @@ level: medium`
     },
     {
       id: "adaptive-prevention-kql",
-      heading: "04. KQL Adaptive Prevention Trigger: Extension Downgrades & Rename Bursts",
+      heading: "04. KQL trigger: extension downgrades and rename bursts",
       blocks: [
         {
           type: "p",
