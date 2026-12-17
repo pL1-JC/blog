@@ -150,7 +150,7 @@
 
   function renderHomeView() {
     const p = DATA.profile;
-    const categories = ["ALL", "INSIDER THREAT", "DETECTIONS", "THREAT HUNTING", "WRITE-UP", "RANDOM"];
+    const categories = ["ALL", "WRITE-UP", "THREAT HUNTING", "INSIDER THREAT", "DETECTIONS", "RANDOM"];
     const posts = DATA.posts.filter(
       (post) =>
         state.categoryFilter === "ALL" ||
