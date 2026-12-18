@@ -14,7 +14,7 @@ window.PL1_POSTS.push({
       blocks: [
         {
           type: "p",
-          text: "KC7's custom scenario for DEFCON 2023 features `CJ Walker`, a 1867 employee manufacturing company (`mcjwalker.com`). This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I understood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines, while the other quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
+          text: "KC7's custom scenario for DEFCON 2023 features `CJ Walker (mcjwalker.com)`, a manufacturing company with 1800+ employees. This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I understood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines, while the other quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
         },
         {
           type: "p",
