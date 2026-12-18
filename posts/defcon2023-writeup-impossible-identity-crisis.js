@@ -2,7 +2,7 @@ window.PL1_POSTS.push({
   slug: "defcon2023-writeup-impossible-identity-crisis",
   title: "CJWalker (DEFCON2023) write-up: an impossible identity crisis",
   subtitle: "Unwinding two overlapping intrusions at CJ Walker: a loud BitLocker ransomware wave on 164 hosts hiding a quiet Domain Admin compromise underneath.",
-  date: "2026-12-15",
+  date: "2026-12-16",
   readTime: "15 min read",
   category: ["KC7", "WRITE-UP"],
   mitre: ["T1566.002", "T1110.003", "T1003.001", "T1003.003", "T1053.005", "T1486"],
