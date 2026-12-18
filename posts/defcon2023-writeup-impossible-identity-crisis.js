@@ -1,12 +1,12 @@
 window.PL1_POSTS.push({
   slug: "defcon2023-writeup-impossible-identity-crisis",
-  title: "DefCon 2023 write-up: an impossible identity crisis",
+  title: "CJ Walker (DEFCON2023) write-up: an impossible identity crisis",
   subtitle: "Unwinding two overlapping intrusions at CJ Walker: a loud BitLocker ransomware wave on 164 hosts hiding a quiet Domain Admin compromise underneath.",
   date: "2026-12-15",
   readTime: "15 min read",
   category: ["KC7", "WRITE-UP"],
   mitre: ["T1566.002", "T1110.003", "T1003.001", "T1003.003", "T1053.005", "T1486"],
-  summary: "Walkthrough of KC7's DEF CON 2023 track: expanding phishing infra via PassiveDNS, filtering out noisy WMI logs, and catching silent LSASS and NTDS.dit theft behind a ransomware wave.",
+  summary: "Walkthrough of KC7's DEFCON 2023 track: expanding phishing infra via PassiveDNS, filtering out noisy WMI logs, and catching silent LSASS and NTDS.dit theft behind a ransomware wave.",
   sections: [
     {
       id: "two-adversaries-trap",
@@ -14,7 +14,7 @@ window.PL1_POSTS.push({
       blocks: [
         {
           type: "p",
-          text: "KC7's custom scenario for DefCon 2023 features `CJ Walker`, a 1867 employee manufacturing company (`mcjwalker.com`). This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I understood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines, while the other quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
+          text: "KC7's custom scenario for DEFCON 2023 features `CJ Walker`, a 1867 employee manufacturing company (`mcjwalker.com`). This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I understood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines, while the other quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
         },
         {
           type: "p",
