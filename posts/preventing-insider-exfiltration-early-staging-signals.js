@@ -42,22 +42,17 @@ window.PL1_POSTS.push({
             [
               "Extension spoofing (`.xlsx`/`.pdf`/`.zip` -> `.jpg`/`.txt`/`.tmp`)",
               "Attempt to evade extension-based DLP or upload filters",
-              "Trigger real-time DLP content/magic-byte inspection and pause external uploads"
+              "Block removable media and outbound emails + pause external uploads while investigating + contact employee's manager (if possible)"
             ],
             [
               "Bulk weird renaming (generic IDs, stripped prefixes, random hashes)",
-              "Preparing a dataset for stealthy egress or obscuring origin",
-              "Escalate endpoint policy to block removable media & unsanctioned web upload"
+              "Preparing a dataset for stealthy exfiltration or obscuring origin",
+              "Block removable media and outbound emails + pause external uploads while investigating + contact employee's manager (if possible)"
             ],
             [
               "Magic-byte vs. extension mismatch (`PK\\x03\\x04` or `%PDF` inside `.png`)",
               "Deliberate masquerading of archives or documents",
               "Quarantine staged copy or require manager/SOC justification before transfer"
-            ],
-            [
-              "Rapid staging copy into `Desktop\\tmp`, `AppData`, or `Users\\Public`",
-              "Consolidating cross-folder records into one outbound bundle",
-              "Apply adaptive session friction (step-up MFA + read-only cloud sync warning)"
             ]
           ]
         }
@@ -164,11 +159,9 @@ DeviceFileEvents
 | where SpoofedRenames >= 2 or TotalRenames >= 30
 | sort by SpoofedRenames desc, TotalRenames desc`
         },
-        {
-          type: "callout",
-          variant: "tip",
-          label: "ADAPTIVE PREVENTION PLAYBOOK",
-          text: "Pipe `SpoofedRenames >= 2` into a tiered response: **Tier 1 (automated)**: immediately enforce strict magic-byte DLP inspection and block unapproved cloud/USB transfers for that device for 24 hours; **Tier 2 (human)**: open a priority behavioral triage case before any data leaves the host."
+       {
+          type: "p",
+          text: "Happy hunting :-)"
         }
       ]
     }

@@ -5,7 +5,7 @@ window.PL1_POSTS.push({
   slug: "hunting-insider-data-staging-exfil",
   title: "Detecting quiet insider exfiltration and cloud sync abuse",
   subtitle: "Why static DLP alerts miss slow-burn internal threats, and how to catch archive staging, rclone/CLI cloud sync, and 30-day behavioral baseline deviations.",
-  date: "2026-01-05",
+  date: "2026-11-18",
   readTime: "10 min read",
   category: "THREAT HUNTING",
   mitre: ["T1074.001", "T1560.001", "T1567.002", "T1052.001"],
