@@ -1,70 +1,71 @@
-/**
- * Post: Preventing insider exfiltration by spotting early staging signals
- */
 window.PL1_POSTS.push({
   slug: "preventing-insider-exfiltration-early-staging-signals",
   title: "Preventing insider exfiltration by spotting early staging signals",
-  subtitle: "Waiting for sensitive data to cross the perimeter is too late. Catching weird file renames, extension changes, and local staging lets you intervene before loss occurs.",
+  subtitle: "Waiting until data hits the proxy or a USB stick is already late. Weird file renames and extension spoofing give you an earlier window to step in.",
   date: "2026-12-12",
-  readTime: "8 min read",
+  readTime: "7 min read",
   category: "THREAT HUNTING",
   mitre: ["T1036.008", "T1074.001", "T1027", "T1567"],
-  summary: "Before an insider exfiltrates data, they almost always leave pre-exfil footprints, renaming spreadsheets to .jpg or .txt, stripping file names, or staging copies in local folders. Here is how to turn those at-risk behaviors into preventive guardrails.",
+  summary: "Before an insider moves data out, they often leave footprints locally: renaming spreadsheets to .jpg or .txt, stripping filenames, or staging copies. Turning those habits into early guardrails.",
   sections: [
     {
       id: "shift-left-prevention",
-      heading: "01. Moving from post-incident forensics to early prevention",
+      heading: "Catching prep work before egress",
       blocks: [
         {
           type: "p",
-          text: "Most insider threat programs focus heavily on **the moment of egress**, like an upload to personal cloud storage, an external email attachment, or a USB write. By the time an egress alert fires, sensitive intellectual property or customer data may already be outside your control. A stronger approach catches **pre-exfiltration staging and obfuscation** before that point."
+          text: "A lot of insider threat coverage revolves around the actual egress event: a personal cloud upload, a Gmail attachment, or a USB write. Once the file crosses that line, you are already doing cleanup instead of prevention. Looking earlier in the chain at how people prepare files before moving them buys you time to intervene."
         },
         {
           type: "p",
-          text: "When employees try to get around DLP controls, they usually leave obvious footprints: renaming `Q4_Client_Roster.xlsx` to `notes.txt` or `wallpaper.jpg`, stripping sensitive prefixes across dozens of PDFs, or copying files into hidden staging folders before compressing them. Because these steps happen **before** data leaves the endpoint, spotting them early gives you time to apply adaptive blocks, step-up authentication, or an automated user nudge."
-        },
-        {
-          type: "callout",
-          variant: "note",
-          label: "PREVENTION MINDSET",
-          text: "Early behavioral signals are not just for catching malice, they also catch careless mistakes (like an employee renaming a database export to send over chat) so automated coaching or temporary restrictions stop the leak before it happens."
+          text: "When employees try to work around DLP or upload restrictions, they tend to leave clunky local footprints. Someone renames `Q4_Client_Roster.xlsx` to `notes.txt` or `wallpaper.jpg`, strips company prefixes across a folder of PDFs, or copies a batch of documents into a temp directory before packing them up. Sometimes it is malicious, and sometimes it is just an employee trying to send a database export over chat without thinking twice. Either way, spotting it early lets you slow things down before anything leaves."
         }
       ]
     },
     {
       id: "at-risk-behaviors",
-      heading: "02. At-risk pre-exfiltration behaviors and preventive actions",
+      heading: "Early staging signals and responses",
       blocks: [
         {
+          type: "p",
+          text: "Here are the three pre-exfil file behaviors I focus on most, along with what makes sense to do when they fire:"
+        },
+        {
           type: "table",
-          headers: ["At-Risk Behavior", "What It Indicates", "Preventive Guardrail / Action"],
+          headers: ["Behavior", "Why people do it", "Response options"],
           rows: [
             [
-              "Extension spoofing (`.xlsx`/`.pdf`/`.zip` -> `.jpg`/`.txt`/`.tmp`)",
-              "Attempt to evade extension-based DLP or upload filters",
-              "Block removable media and outbound emails + pause external uploads while investigating + contact employee's manager (if possible)"
+              "Extension spoofing (`.xlsx`, `.pdf`, `.zip` renamed to `.jpg`, `.txt`, `.tmp`)",
+              "Trying to slip past extension-based DLP or web upload blocks",
+              "Block removable media and outbound emails, pause external uploads while investigating, and contact the employee's manager if possible"
             ],
             [
               "Bulk weird renaming (generic IDs, stripped prefixes, random hashes)",
-              "Preparing a dataset for stealthy exfiltration or obscuring origin",
-              "Block removable media and outbound emails + pause external uploads while investigating + contact employee's manager (if possible)"
+              "Hiding document context or prepping a batch for quiet transfer",
+              "Temporarily restrict external transfers and USB writes while reviewing the folder activity, and check in with their manager if the context looks off"
             ],
             [
               "Magic-byte vs. extension mismatch (`PK\\x03\\x04` or `%PDF` inside `.png`)",
-              "Deliberate masquerading of archives or documents",
-              "Quarantine staged copy or require manager/SOC justification before transfer"
+              "Disguising an archive or document as harmless media",
+              "Hold or quarantine the staged copy and verify intent with the user or SOC before letting it leave"
             ]
           ]
+        },
+        {
+          type: "callout",
+          variant: "note",
+          label: "WATCH OUT FOR LEGITIMATE WORKFLOWS",
+          text: "Developers and QA engineers rename test fixtures and archives all the time, so always scope this to non-dev user directories or filter out build tools before tying it to any automated block."
         }
       ]
     },
     {
       id: "rename-spoof-sigma",
-      heading: "03. Sigma rule: bulk renaming and extension spoofing",
+      heading: "Detecting scripted extension spoofing with Sigma",
       blocks: [
         {
           type: "p",
-          text: "Employees spoofing file extensions often rely on PowerShell (`Rename-Item`), batch loops (`ren`), or quick scripts to disguise spreadsheets, archives, and databases as harmless text or image files."
+          text: "If someone is renaming dozens of files at once, they often fall back on PowerShell (`Rename-Item`) or `cmd.exe` (`ren` / `move`) to swap extensions across a directory:"
         },
         {
           type: "code",
@@ -80,7 +81,7 @@ description: >
 author: pL1
 date: 2026-12-12
 references:
-  - https://www.linkedin.com/in/jeanchristopheauclair/
+  - https://pl1.ca/
 tags:
   - attack.defense_evasion
   - attack.collection
@@ -129,18 +130,17 @@ level: medium`
     },
     {
       id: "adaptive-prevention-kql",
-      heading: "04. KQL trigger: extension downgrades and rename bursts",
+      heading: "Catching GUI renames in Defender for Endpoint",
       blocks: [
         {
           type: "p",
-          text: "CLI commands only catch scripted renames, and many insiders simply rename files in Windows Explorer. In Microsoft Defender for Endpoint, `DeviceFileEvents` (`ActionType == \"FileRenamed\"`) logs both `PreviousFileName` and the new `FileName`, making it possible to catch GUI-driven extension spoofing in near real time and feed adaptive containment."
+          text: "Process creation rules miss someone just clicking `F2` in Windows Explorer. In Defender for Endpoint, `DeviceFileEvents` (`ActionType == \"FileRenamed\"`) records both `PreviousFileName` and `FileName`, so you can catch GUI extension swaps and sudden rename bursts in the same query:"
         },
         {
           type: "code",
           language: "kql",
           title: "prevent_insider_extension_spoofing_file_renames.kql",
-          code: `// Detect sensitive-to-decoy extension spoofing and bulk weird renames (GUI + CLI)
-// Author: pL1
+          code: `// Detect sensitive-to-decoy extension spoofing and bulk renames (GUI + CLI)
 let SensitiveExt = dynamic(["xlsx", "xls", "docx", "pdf", "csv", "zip", "7z", "rar", "sql", "bak"]);
 let DecoyExt = dynamic(["txt", "jpg", "jpeg", "png", "gif", "tmp", "dat", "log", "bin"]);
 DeviceFileEvents
@@ -149,7 +149,6 @@ DeviceFileEvents
 | where FolderPath has_any ("\\Users\\", "\\Desktop\\", "\\Documents\\", "\\Downloads\\")
 | extend OldExt = tolower(tostring(split(PreviousFileName, ".")[-1]))
 | extend NewExt = tolower(tostring(split(FileName, ".")[-1]))
-| extend ExtChanged = OldExt != NewExt
 | extend SpoofedExtension = (OldExt in (SensitiveExt) and NewExt in (DecoyExt))
 | summarize
     TotalRenames = count(),
@@ -159,9 +158,9 @@ DeviceFileEvents
 | where SpoofedRenames >= 2 or TotalRenames >= 30
 | sort by SpoofedRenames desc, TotalRenames desc`
         },
-       {
+        {
           type: "p",
-          text: "Happy hunting :-)"
+          text: "In practice, `SpoofedRenames >= 2` tends to be high-signal enough to review directly, while `TotalRenames >= 30` catches bulk name-stripping when extensions stay the same. Happy hunting :-)"
         }
       ]
     }

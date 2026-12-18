@@ -1,10 +1,7 @@
-/**
- * Post: Arbitrage in sports betting
- */
 window.PL1_POSTS.push({
   slug: "sports-betting-arbitrage-arbing",
   title: "Arbitrage in sports betting",
-  subtitle: "Why betting on one bookmaker is a guaranteed way to fund a casino, and how cross-bookmaker odds discrepancies turn opposing wagers into a math problem instead of a gamble.",
+  subtitle: "Why betting on one bookmaker just pays the casino, and how comparing odds across books turns it into basic math.",
   date: "2023-06-05",
   readTime: "5 min read",
   category: "RANDOM",
@@ -13,25 +10,25 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "gamblers-dilemma",
-      heading: "01. Understanding the classic gambler's dilemma",
+      heading: "The classic gambler's dilemma",
       blocks: [
         {
           type: "p",
-          text: "Arbitrage, often called **arb'ing**, is a way to exploit pricing inconsistencies across different sportsbooks on the exact same event. When the combined implied probabilities (`1 / decimal_odds`) across two bookmakers drop **below 100%**, you can bet on both sides and lock in a profit no matter who wins."
+          text: "Arbitrage, often called **arb'ing**, is taking advantage of pricing differences across sportsbooks on the exact same match. Whenever the combined implied probabilities (`1 / decimal_odds`) across two bookmakers drop **below 100%**, you can bet both sides and lock in a profit no matter who wins."
         },
         {
           type: "p",
-          text: "Every bookmaker prices events with its own margin baked in, which means placing opposing bets on a **single** platform guarantees a loss. Take a tennis match on DraftKings where **Player A** is at `1.90` ($1.90 back on a $1 bet) and **Player B** is at `1.75` ($1.75 back on a $1 bet). Putting $100 on each side costs you $200 and only pays back $190 or $175."
+          text: "Every bookmaker bakes its own margin into the odds, so betting both sides on a **single** site is a guaranteed loss. Take a tennis match on DraftKings where **Player A** is at `1.90` ($1.90 back on a $1 bet) and **Player B** is at `1.75` ($1.75 back on a $1 bet). Putting $100 on each side costs $200 and only pays back $190 or $175."
         }
       ]
     },
     {
       id: "gambling-smoll-brain",
-      heading: "02. Gambling = smoll brain",
+      heading: "Gambling = smoll brain",
       blocks: [
         {
           type: "p",
-          text: "The whole difference between gambling and arbitrage comes down to comparing odds across **different** bookmakers instead of trusting just one."
+          text: "The whole difference between gambling and arbitrage is comparing odds across **different** bookmakers instead of sticking to one."
         },
         {
           type: "p",
@@ -39,17 +36,17 @@ window.PL1_POSTS.push({
         },
         {
           type: "p",
-          text: "Meanwhile, Bet99 lists the exact same match at `1.68` for Player A and `2.30` for Player B, which comes out to `1/1.68 + 1/2.30 = 1.03` (**103%**). On either site by itself, betting both outcomes loses money, and picking only one side puts you right back into gambling (remember the title of this section lol)."
+          text: "Meanwhile, Bet99 has the exact same match at `1.68` for Player A and `2.30` for Player B, which comes out to `1/1.68 + 1/2.30 = 1.03` (**103%**). On either site by itself, betting both outcomes loses money, and picking only one side puts you right back into gambling (remember the title of this section lol)."
         }
       ]
     },
     {
       id: "arbitrage-big-brain",
-      heading: "03. Arbitrage = big brain",
+      heading: "Arbitrage = big brain",
       blocks: [
         {
           type: "p",
-          text: "Now take those exact same numbers from DraftKings (`1.80` / `2.15`) and Bet99 (`1.68` / `2.30`), and split the bets across both platforms:"
+          text: "Now take those exact same numbers from DraftKings (`1.80` / `2.15`) and Bet99 (`1.68` / `2.30`), and split the bets across both books:"
         },
         {
           type: "table",
@@ -75,45 +72,32 @@ window.PL1_POSTS.push({
         {
           type: "code",
           language: "python",
-          title: "arb_calculator.py",
-          code: `def evaluate_two_way_arb(odds_a: float, odds_b: float, target_payout: float = 500.0) -> dict:
-    implied = (1.0 / odds_a) + (1.0 / odds_b)
-    stake_a = round(target_payout / odds_a, 2)
-    stake_b = round(target_payout / odds_b, 2)
-    total_stake = round(stake_a + stake_b, 2)
-    profit = round(target_payout - total_stake, 2)
-
-    return {
-        "implied_prob_pct": round(implied * 100, 2),
-        "is_arb": implied < 1.0,
-        "stake_a": stake_a,
-        "stake_b": stake_b,
-        "total_stake": total_stake,
-        "guaranteed_profit": profit,
-    }
-
-if __name__ == "__main__":
-    print(evaluate_two_way_arb(1.80, 2.30, 500.0))`
+          title: "arb_math.py",
+          code: `odds_a, odds_b, payout = 1.80, 2.30, 500
+stake_a = round(payout / odds_a, 2)
+stake_b = round(payout / odds_b, 2)
+total = round(stake_a + stake_b, 2)
+print(f"stake A: {stake_a}, stake B: {stake_b}, profit: {round(payout - total, 2)}")`
         }
       ]
     },
     {
       id: "finding-opportunities",
-      heading: "04. Finding discrepancies and reading American odds",
+      heading: "Finding opportunities and American odds",
       blocks: [
         {
           type: "p",
-          text: "To actually catch these discrepancies before lines move, you either have to code your own bot to scrape bookmakers' odds in real time or pay for a platform that already does the comparison for you."
+          text: "To actually catch these discrepancies before the lines move, you either have to write your own script to scrape odds across books or pay for an odds-comparison tool."
         },
         {
           type: "p",
-          text: "Quick note on American odds, since most North American books show numbers like **`-125`** and **`+130`** instead of decimals: **`-125`** means you need to risk **$125** to win **$100** profit (**$225** total back, or `1.80` decimal), while **`+130`** means a **$100** bet earns **$130** profit (**$230** total back, or `2.30` decimal)."
+          text: "Quick note on American odds, since most North American books show numbers like **`-125`** and **`+130`** instead of decimals: **`-125`** means you risk **$125** to win **$100** profit (**$225** total back, or `1.80` decimal), while **`+130`** means a **$100** bet earns **$130** profit (**$230** total back, or `2.30` decimal)."
         }
       ]
     },
     {
       id: "reminders-warnings",
-      heading: "05. Reminders/warnings",
+      heading: "Reminders / warnings",
       blocks: [
         {
           type: "callout",
@@ -121,7 +105,7 @@ if __name__ == "__main__":
           label: "",
           items: [
             "Don't gamble.",
-            "Some bookmakers will limit the amout you can bet, which can mess up your hedged bet or profit.",
+            "Some bookmakers will limit the amount you can bet, which can mess up your hedged bet or profit.",
             "You will eventually get banned by the casinos."
           ]
         },

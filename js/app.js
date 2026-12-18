@@ -1,26 +1,17 @@
-/**
- * pL1 // Security Researcher, Minimal Router & View Renderer
- * Works directly via file:// as well as static HTTP hosts.
- */
+// pl1.ca
 (function () {
   "use strict";
 
   const DATA = {
-    profile: window.PL1_PROFILE || (window.PL1_DATA && window.PL1_DATA.profile) || {},
-    posts: (
-      Array.isArray(window.PL1_POSTS)
-        ? window.PL1_POSTS.slice()
-        : ((window.PL1_DATA && window.PL1_DATA.posts) || []).slice()
-    ).sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+    profile: window.PL1_PROFILE || {},
+    posts: (window.PL1_POSTS || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""))
   };
 
   const state = {
     categoryFilter: "ALL"
   };
 
-  // --------------------------------------------------------------------------
-  // Utilities
-  // --------------------------------------------------------------------------
+  // helpers
 
   function safeExternalUrl(url) {
     try {
@@ -133,14 +124,12 @@
 
   function badgeClassForCategory(cat) {
     const upper = (cat || "").toUpperCase();
-    if (upper.includes("INSIDER")) return "badge-insider";
     if (upper.includes("HUNT")) return "badge-hunt";
-    if (upper.includes("DETECTION")) return "badge-det";
     if (upper.includes("WRITE")) return "badge-writeup";
     if (upper.includes("CTF")) return "badge-ctf";
     if (upper.includes("KC7")) return "badge-kc7";
     if (upper.includes("RANDOM")) return "badge-random";
-    return "badge-re";
+    return "";
   }
 
   function getPostCategories(post) {
@@ -156,13 +145,14 @@
 
   function renderCategoryBadges(post) {
     return getPostCategories(post)
-      .map((cat) => `<span class="badge ${badgeClassForCategory(cat)}">${escapeHtml(cat)}</span>`)
+      .map((cat) => {
+        const cls = badgeClassForCategory(cat);
+        return `<span class="badge${cls ? " " + cls : ""}">${escapeHtml(cat)}</span>`;
+      })
       .join("");
   }
 
-  // --------------------------------------------------------------------------
-  // View Renderers
-  // --------------------------------------------------------------------------
+  // views
 
   function renderHomeView() {
     const p = DATA.profile;
@@ -380,16 +370,12 @@
       .map((item) => {
         const orgText = item.issuer || item.provider || "";
         const org = orgText ? `<span class="about-item-org">${escapeHtml(orgText)}</span>` : "";
-        const cred = item.credentialId
-          ? `<span class="about-item-id">Credential ID: ${escapeHtml(item.credentialId)}</span>`
-          : "";
         return `
           <li class="about-item">
             <div class="about-item-main">
               <span class="about-item-name">${escapeHtml(item.name)}</span>
               ${org}
             </div>
-            ${cred}
           </li>
         `;
       })
@@ -437,9 +423,7 @@
     `;
   }
 
-  // --------------------------------------------------------------------------
-  // Router & Event Wiring
-  // --------------------------------------------------------------------------
+  // router
 
   function parseRoute() {
     const hash = window.location.hash || "#/";

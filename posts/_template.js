@@ -1,37 +1,32 @@
-/**
- * Starter template for adding a new blog post.
- * 1. Copy this file to `posts/<your-slug>.js`
- * 2. Fill in the fields below
- * 3. Add `<script src="posts/<your-slug>.js" defer></script>` to `index.html`
- */
+// post stub
 window.PL1_POSTS.push({
-  slug: "my-new-post-slug",
-  title: "Post Title Here",
-  subtitle: "One-sentence summary of what this post covers.",
+  slug: "post-slug",
+  title: "Post title",
+  subtitle: "Short subtitle.",
   date: "2026-12-20",
   readTime: "6 min read",
-  category: ["THREAT HUNTING", "WRITE-UP"], // string or array: WRITE-UP | THREAT HUNTING | CTF | REVERSE | RANDOM
+  category: ["THREAT HUNTING", "WRITE-UP"], // WRITE-UP | THREAT HUNTING | CTF | KC7 | RANDOM
   mitre: ["T1074.001"],
-  summary: "Short preview shown on the homepage post list.",
+  summary: "Short summary for the index.",
   sections: [
     {
-      id: "overview",
-      heading: "01. Overview",
+      id: "notes",
+      heading: "Notes",
       blocks: [
         {
           type: "p",
-          text: "Write your paragraph here. Supports **bold** and `inline code`."
+          text: "Body text. Supports **bold** and `code`."
         },
         {
           type: "callout",
           variant: "note", // note | warning | tip
           label: "NOTE",
-          text: "Optional callout block."
+          text: "Optional callout."
         },
         {
           type: "code",
-          language: "kql", // kql | yaml | python | yara | json
-          title: "example_query.kql",
+          language: "kql", // kql | yaml | python | yara | json | bash
+          title: "query.kql",
           code: `DeviceEvents
 | where Timestamp > ago(7d)
 | take 10`

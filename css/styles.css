@@ -1,7 +1,4 @@
-/* ==========================================================================
-   pL1 // Hand-built minimalist infosec blog (churchofmalware.org palette)
-   Zero gradients, zero rounded cards, zero glows.
-   ========================================================================== */
+/* pl1.ca */
 
 :root {
   color-scheme: dark;
@@ -78,9 +75,7 @@ pre {
   padding: 0 1.25rem;
 }
 
-/* ==========================================================================
-   Header & Navigation (Flat Masthead)
-   ========================================================================== */
+/* header */
 
 .site-header {
   border-bottom: 1px solid var(--line);
@@ -150,9 +145,7 @@ pre {
   padding: 2.25rem 0 3.5rem;
 }
 
-/* ==========================================================================
-   Hero Banner (Sharp bordered frame, centered ASCII & subtitle)
-   ========================================================================== */
+/* banner */
 
 .hero-banner {
   padding: 1.75rem 1.5rem;
@@ -187,9 +180,7 @@ pre {
   max-width: 64ch;
 }
 
-/* ==========================================================================
-   Filter Bar & Flat Post Index
-   ========================================================================== */
+/* post list */
 
 .list-header {
   display: flex;
@@ -283,25 +274,9 @@ pre {
   color: var(--muted);
 }
 
-.badge-re {
-  color: #e2e8f0;
-  border-color: #475569;
-  background: #000000;
-}
-
-.badge-det {
-  color: #86efac;
-  border-color: #1f5c39;
-}
-
 .badge-hunt {
   color: #fcd34d;
   border-color: #6b531b;
-}
-
-.badge-insider {
-  color: #7dd3fc;
-  border-color: #1d5775;
 }
 
 .badge-random {
@@ -364,9 +339,7 @@ pre {
   font-size: 0.9rem;
 }
 
-/* ==========================================================================
-   Article Reader View
-   ========================================================================== */
+/* article */
 
 .article-back {
   display: inline-block;
@@ -616,9 +589,7 @@ pre {
   color: var(--link-hover);
 }
 
-/* ==========================================================================
-   About
-   ========================================================================== */
+/* about */
 
 .about-body {
   max-width: 72ch;
@@ -725,9 +696,7 @@ pre {
   text-decoration: none;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+/* footer */
 
 .site-footer {
   margin-top: auto;

@@ -1,67 +1,58 @@
-/**
- * Post: Detecting quiet insider exfiltration and cloud sync abuse
- */
 window.PL1_POSTS.push({
   slug: "hunting-insider-data-staging-exfil",
   title: "Detecting quiet insider exfiltration and cloud sync abuse",
-  subtitle: "Why static DLP alerts miss slow-burn internal threats, and how to catch archive staging, rclone/CLI cloud sync, and 30-day behavioral baseline deviations.",
+  subtitle: "Static DLP rules rarely catch a slow internal leak. Hunting archive staging, portable CLI sync tools, and 30-day download baselines works much better.",
   date: "2026-11-18",
-  readTime: "10 min read",
+  readTime: "9 min read",
   category: "THREAT HUNTING",
   mitre: ["T1074.001", "T1560.001", "T1567.002", "T1052.001"],
-  summary: "Departing or compromised insiders rarely trip keyword DLP policies. Here is how to model multi-step staging behavior, from bulk SharePoint downloads to encrypted archive creation and unsanctioned cloud sync.",
+  summary: "How I hunt quiet data staging and exfil when DLP misses it: bulk SharePoint download spikes, encrypted archives in temp folders, and rclone CLI usage.",
   sections: [
     {
       id: "why-dlp-misses",
-      heading: "01. Why static DLP misses quiet insiders",
+      heading: "Where static DLP falls short",
       blocks: [
         {
           type: "p",
-          text: "Traditional DLP policies focus on content inspection, matching credit card patterns, sensitivity labels, or exact file hashes leaving a corporate proxy. A deliberate insider or compromised internal account avoids those tripwires with minimal effort: bundling source directories into password-protected `.7z` or `.zip` archives, renaming extensions before upload, or staging data off-hours before syncing through a personal browser profile or portable CLI tool."
-        },
-        {
-          type: "callout",
-          variant: "note",
-          label: "HUNTING NOTE",
-          text: "All telemetry examples, thresholds, and identifiers in this post are synthetic/defanged templates designed for behavioral detection engineering."
+          text: "Most DLP policies spend all their effort inspecting file contents: credit card regexes, sensitivity labels, or known file hashes crossing a proxy. Anyone inside the network who actually wants to take data without getting paged just avoids sending raw files. Password-protect a `.7z` or `.zip`, change a few filenames, stage things locally off-hours, or sync through a personal browser profile or portable binary, and content inspection goes blind."
         },
         {
           type: "p",
-          text: "Instead of chasing file contents alone, behavioral detection engineering focuses on **sequence and deviation**: a sudden spike in read/download volume relative to a user's 30-day baseline, followed closely by local compression in user-writable staging paths and outbound transfer to unapproved storage."
+          text: "When I hunt this kind of activity, I care less about what is inside a single file and more about the sequence around it. A jump in SharePoint or OneDrive downloads compared to that user's normal 30-day baseline, local archiving into a temp or public folder, and an outbound push from an unusual binary usually tell the whole story."
         }
       ]
     },
     {
       id: "behavioral-signals",
-      heading: "02. Behavioral signals and baseline deviations",
+      heading: "What I correlate together",
       blocks: [
         {
           type: "p",
-          text: "High-fidelity insider threat hunts correlate identity, endpoint, and cloud-app signals within a tight rolling window (typically 2 to 24 hours)."
+          text: "On their own, a user downloading files or running `7z.exe` is mostly noise. Pulling identity, endpoint, and cloud-app logs into the same 2 to 24 hour window is what cuts the false positives down:"
         },
         {
           type: "table",
-          headers: ["Signal Layer", "Observed Behavior", "Why It Matters"],
+          headers: ["Telemetry", "What I look for", "Why it helps"],
           rows: [
             [
               "CloudAppEvents",
-              "Bulk SharePoint/OneDrive `FileDownloaded` burst > 4x 30d median",
-              "Indicates pre-departure collection or account takeover"
+              "SharePoint or OneDrive `FileDownloaded` burst above 4x the user's 30-day daily average",
+              "Catches bulk pre-departure grabbing or account misuse without hardcoding a global threshold"
             ],
             [
-              "Endpoint Process",
-              "`7z.exe`, `tar.exe`, or `Compress-Archive` targeting `%TEMP%` / `AppData`",
-              "Encrypted or split archives blind network content DLP"
+              "Endpoint process",
+              "`7z.exe`, `tar.exe`, or `Compress-Archive` writing encrypted or split archives under `%TEMP%`, `AppData`, or `ProgramData`",
+              "Password-protected or split archives hide contents from network DLP"
             ],
             [
-              "Network / CLI",
-              "Portable `rclone.exe`, `megasync`, or renamed cloud sync binaries",
-              "Bypasses managed browser CASB controls"
+              "CLI sync tools",
+              "Portable `rclone.exe`, `megasync`, or renamed sync utilities running `copy`, `sync`, or `move`",
+              "Skips managed browser CASB controls completely"
             ],
             [
-              "Removable Media",
-              "Sudden `DeviceFileEvents` write burst to USB volume outside IT role",
-              "Physical exfiltration fallback when web upload is blocked"
+              "Removable media",
+              "Large `DeviceFileEvents` write bursts to a USB drive from a non-IT role",
+              "Common fallback when cloud storage domains are blocked at the proxy"
             ]
           ]
         }
@@ -69,11 +60,11 @@ window.PL1_POSTS.push({
     },
     {
       id: "insider-sigma-rule",
-      heading: "03. Sigma rule: archive staging and unsanctioned cloud sync",
+      heading: "Sigma rule for archive staging and rclone",
       blocks: [
         {
           type: "p",
-          text: "This Sigma rule flags archive utilities writing password-protected or split archives into non-standard staging directories (`\\AppData\\Local\\Temp`, `\\Users\\Public`, `\\ProgramData`), or invoking CLI cloud-sync binaries commonly abused for quiet exfiltration."
+          text: "This is a starting Sigma rule for endpoint process creation. It watches for `7z` or `rar` creating password-protected (`-p`) or split (`-v`) archives inside common staging paths, or `rclone` running sync commands. You will definitely need to tune out your own IT backup service accounts and any approved DevOps tooling before putting this into alerting."
         },
         {
           type: "code",
@@ -83,12 +74,12 @@ window.PL1_POSTS.push({
 id: 4a18e920-91c2-4d3b-8e44-19c0a8b72d05
 status: experimental
 description: >
-  Detects potential internal data staging via encrypted/split archive creation
+  Detects potential internal data staging via encrypted or split archive creation
   in user-writable staging folders or execution of CLI cloud-sync tools such as rclone.
 author: pL1
 date: 2026-11-18
 references:
-  - https://www.linkedin.com/in/jeanchristopheauclair/
+  - https://pl1.ca/
 tags:
   - attack.collection
   - attack.exfiltration
@@ -99,7 +90,7 @@ logsource:
   category: process_creation
   product: windows
 detection:
-  selection_archiver:
+  selection_archiver_flags:
     Image|endswith:
       - '\\7z.exe'
       - '\\7za.exe'
@@ -107,6 +98,7 @@ detection:
     CommandLine|contains:
       - ' -p'
       - ' -v'
+  selection_archiver_paths:
     CommandLine|contains:
       - '\\Users\\Public\\'
       - '\\AppData\\Local\\Temp\\'
@@ -117,12 +109,9 @@ detection:
       - ' copy '
       - ' sync '
       - ' move '
-  filter_it_backups:
-    User|startswith: 'SVC_BACKUP'
-    ParentImage|endswith: '\\scheduled_backup_runner.exe'
-  condition: (selection_archiver or selection_rclone_cli) and not filter_it_backups
+  condition: (selection_archiver_flags and selection_archiver_paths) or selection_rclone_cli
 falsepositives:
-  - Authorized IT engineering or backup scripts using encrypted archives
+  - Authorized IT backup scripts or service accounts using encrypted archives
   - Approved DevOps artifact sync workflows
 level: medium`
         }
@@ -130,18 +119,17 @@ level: medium`
     },
     {
       id: "insider-kql-baseline",
-      heading: "04. KQL baseline hunt (30-day deviation)",
+      heading: "30-day cloud download baseline in KQL",
       blocks: [
         {
           type: "p",
-          text: "Static volume thresholds (e.g., \"alert on >100 downloads\") break constantly for legal, finance, or engineering teams. Comparing the past 24 hours against each user's own 30-day daily average makes the hunt self-calibrating across departments."
+          text: "Hardcoding something like \"alert over 100 downloads\" falls apart immediately if you have legal, finance, or engineering teams pulling batches of documents every day. Comparing the last 24 hours against each person's own 30-day active daily average handles different departments without manual allowlists:"
         },
         {
           type: "code",
           language: "kql",
           title: "hunt_insider_cloud_download_baseline_deviation.kql",
           code: `// Compare 24h cloud file download bursts against each user's 30-day baseline
-// Author: pL1
 let BaselineDays = 30d;
 let Baseline =
     CloudAppEvents
@@ -168,7 +156,7 @@ Recent24h
         },
         {
           type: "p",
-          text: "Happy hunting :-)"
+          text: "If `Downloads24h >= 75` and `AnomalyRatio >= 4.0` is too noisy in a large tenant, bump `Downloads24h` first before raising the ratio, otherwise you miss slow multi-day pulls by users who normally download almost nothing. Happy hunting :-)"
         }
       ]
     }

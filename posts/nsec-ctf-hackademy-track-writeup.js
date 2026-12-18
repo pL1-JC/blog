@@ -1,19 +1,16 @@
-/**
- * Post: NorthSec CTF: Hackademy track notes
- */
 window.PL1_POSTS.push({
   slug: "nsec-ctf-hackademy-track-writeup",
   title: "NorthSec CTF: Hackademy track notes",
-  subtitle: "A personal refresher covering the classic web security fundamentals that show up every year in the NorthSec Hackademy track.",
+  subtitle: "My cheat-sheet for the classic web security basics that show up every year in the NorthSec Hackademy track.",
   date: "2023-11-03",
-  readTime: "9 min read",
+  readTime: "8 min read",
   category: ["CTF", "WRITE-UP"],
   mitre: ["T1190"],
-  summary: "Personal cheat-sheet and write-up for the NorthSec CTF Hackademy track: recon basics, file inclusion, XXE, upload validation bypasses, SQL injection, open redirect, PHP deserialization, and SSRF.",
+  summary: "Personal cheat-sheet and write-up for the NorthSec CTF Hackademy track: recon basics, LFI, XXE, upload bypasses, SQL injection, open redirect, PHP deserialization, and SSRF.",
   sections: [
     {
       id: "overview-and-recon",
-      heading: "01. Automatization 101 & 102 (check the obvious first)",
+      heading: "Automatization 101 & 102 (check the obvious first)",
       blocks: [
         {
           type: "p",
@@ -21,7 +18,7 @@ window.PL1_POSTS.push({
         },
         {
           type: "p",
-          text: "**Automatization 101:** Check the HTML source code first before reaching for scanners or fuzzers. Developers in introductory challenges almost always leave comments, hidden endpoints, or notes straight in the markup."
+          text: "**Automatization 101:** Check the HTML source code first before reaching for scanners or fuzzers. Introductory challenges almost always leave comments, hidden endpoints, or notes straight in the markup."
         },
         {
           type: "p",
@@ -31,15 +28,15 @@ window.PL1_POSTS.push({
     },
     {
       id: "file-inclusion-and-xxe",
-      heading: "02. Inclusion 101, 102 & 103 (LFI, XXE, and PHP filter wrappers)",
+      heading: "Inclusion 101, 102 & 103 (LFI, XXE, and PHP wrappers)",
       blocks: [
         {
           type: "p",
-          text: "**Inclusion 101 (Local File Inclusion):** When a URL loads pages dynamically via `?page=welcome.php`, test whether it resolves filesystem paths directly by swapping `welcome.php` for `/etc/passwd`."
+          text: "**Inclusion 101 (Local File Inclusion):** When a URL loads pages via `?page=welcome.php`, test whether it resolves filesystem paths directly by swapping `welcome.php` for `/etc/passwd`."
         },
         {
           type: "p",
-          text: "**Inclusion 102 (XXE):** Check the page source to confirm the endpoint accepts XML, intercept the request in Burp Repeater, and declare an external `SYSTEM` entity pointing to `file:///etc/passwd` (thanks lolkatz):"
+          text: "**Inclusion 102 (XXE):** Check the page source to confirm the endpoint takes XML, catch the request in Burp Repeater, and declare an external `SYSTEM` entity pointing to `file:///etc/passwd` (thanks lolkatz):"
         },
         {
           type: "code",
@@ -50,7 +47,7 @@ window.PL1_POSTS.push({
         },
         {
           type: "p",
-          text: "**Inclusion 103 (PHP Filter Wrapper):** Trying to include `index.php` normally causes the server to execute it instead of showing its contents. Wrapping the target with PHP's `convert.base64-encode` filter returns the raw PHP source safely as Base64, which you can decode locally to read the hardcoded flag:"
+          text: "**Inclusion 103 (PHP Filter Wrapper):** Trying to include `index.php` directly just makes the server execute it instead of showing the code. Wrapping the target with PHP's `convert.base64-encode` filter spits out the raw PHP source as Base64 so you can decode it locally and grab the flag:"
         },
         {
           type: "code",
@@ -62,27 +59,27 @@ window.PL1_POSTS.push({
     },
     {
       id: "file-upload-bypasses",
-      heading: "03. Upload 101 to 104 (how upload filters break)",
+      heading: "Upload 101 to 104",
       blocks: [
         {
           type: "p",
-          text: "The Upload series walks through the four classic validation mistakes web applications make when restricting uploaded files to images:"
+          text: "The Upload challenges go through the usual ways image upload filters break:"
         },
         {
           type: "table",
-          headers: ["Stage", "Validation Check", "Bypass Used in the CTF"],
+          headers: ["Stage", "Check", "Bypass"],
           rows: [
-            ["**Upload 101**", "Checks only for an image extension anywhere in the name", "Create a tiny PHP file (`<?php echo 'Hello World'; ?>`) named `script.jpg.php`"],
-            ["**Upload 102**", "Trusts the client-supplied `Content-Type` header", "Upload the script and modify `Content-Type` to `image/jpeg` in Burp Repeater"],
-            ["**Upload 103**", "Inspects leading magic bytes of the file", "Prepend the 8-byte PNG signature (`89 50 4E 47 0D 0A 1A 0A`) before the PHP tag"],
-            ["**Upload 104**", "Blocks `.php` via a narrow extension denylist", "Use an alternate PHP-handled extension like `script.png.php3`"]
+            ["**Upload 101**", "Only checks if an image extension appears anywhere in the filename", "Create a tiny PHP file (`<?php echo 'Hello World'; ?>`) named `script.jpg.php`"],
+            ["**Upload 102**", "Trusts the client `Content-Type` header", "Upload the script and change `Content-Type` to `image/jpeg` in Burp Repeater"],
+            ["**Upload 103**", "Checks leading magic bytes of the file", "Prepend the 8-byte PNG signature (`89 50 4E 47 0D 0A 1A 0A`) before the PHP tag"],
+            ["**Upload 104**", "Denylists `.php` specifically", "Use an alternate PHP-handled extension like `script.png.php3`"]
           ]
         }
       ]
     },
     {
       id: "sql-injection",
-      heading: "04. SQL 101 & 102 (automated vs. manual UNION injection)",
+      heading: "SQL 101 & 102",
       blocks: [
         {
           type: "p",
@@ -96,7 +93,7 @@ window.PL1_POSTS.push({
         },
         {
           type: "p",
-          text: "**SQL 102:** Directly in the `username` field, a manual `UNION SELECT` matching the expected column count lets you bypass the query logic cleanly:"
+          text: "**SQL 102:** Directly in the `username` field, a manual `UNION SELECT` matching the expected column count gets past the query:"
         },
         {
           type: "code",
@@ -108,11 +105,11 @@ window.PL1_POSTS.push({
     },
     {
       id: "open-redirect",
-      heading: "05. Open Redirect 101 (leaking a short-lived JWT)",
+      heading: "Open Redirect 101",
       blocks: [
         {
           type: "p",
-          text: "On the CTF network, our team owns a small listener server (`http://shell.ctf`). Passing that host to the unvalidated redirect parameter (`URL.ctf/?sub_url=http://shell.ctf`) sends the simulated victim straight to our server and exposes their JWT in the access logs."
+          text: "On the CTF network, our team owns a small listener server (`http://shell.ctf`). Passing that host to the unvalidated redirect parameter (`URL.ctf/?sub_url=http://shell.ctf`) sends the simulated victim straight to our server and leaks their JWT in the access logs."
         },
         {
           type: "p",
@@ -122,11 +119,11 @@ window.PL1_POSTS.push({
     },
     {
       id: "php-deserialization",
-      heading: "06. Serialize 101 (PHP object injection)",
+      heading: "Serialize 101 (PHP object injection)",
       blocks: [
         {
           type: "p",
-          text: "Inspecting the challenge source code shows a `Hackademy` class that calls a method stored in `private $call` (normally `WelcomeMessage`), alongside a hidden helper method named `GiveMeFlagPrettyPlease()`. Constructing and serializing a `Hackademy` instance with `$call = \"GiveMeFlagPrettyPlease\"`, then Base64-encoding the serialized string for the URL parameter, invokes the flag function when the server calls `unserialize()`:"
+          text: "Checking the challenge source shows a `Hackademy` class that calls whatever method name sits in `private $call` (normally `WelcomeMessage`), along with a helper method named `GiveMeFlagPrettyPlease()`. Serializing a `Hackademy` object with `$call = \"GiveMeFlagPrettyPlease\"` and Base64-encoding it for the URL parameter triggers the flag function when the server hits `unserialize()`:"
         },
         {
           type: "code",
@@ -144,15 +141,15 @@ window.PL1_POSTS.push({
     },
     {
       id: "ssrf-and-postgres",
-      heading: "07. Forgery 101, 102 & 103 (SSRF from local config to internal Postgres)",
+      heading: "Forgery 101, 102 & 103 (SSRF to Postgres)",
       blocks: [
         {
           type: "p",
-          text: "**Forgery 101:** Supplying `file:///var/www/html/api/config.php` in the URL input triggers a Server-Side Request Forgery (`file://` scheme read). That leaks the first flag plus database credentials (`postgres` / `Let&me=in`) for the internal service in Forgery 102."
+          text: "**Forgery 101:** Passing `file:///var/www/html/api/config.php` in the URL field triggers an SSRF (`file://` read), leaking the first flag plus database creds (`postgres` / `Let&me=in`) for Forgery 102."
         },
         {
           type: "p",
-          text: "**Forgery 102:** Pivoting the SSRF request to the internal endpoint (`POST http://localhost:8080`) with URL-encoded credentials (`user=postgres&password=Let%26me%3Din`) lets us query `pg_tables` to discover the exact flag table name and read it:"
+          text: "**Forgery 102:** Pointing the SSRF at the internal endpoint (`POST http://localhost:8080`) with URL-encoded creds (`user=postgres&password=Let%26me%3Din`) lets us query `pg_tables`, find the flag table name, and read it:"
         },
         {
           type: "code",
@@ -169,7 +166,7 @@ user=postgres&password=Let%26me%3Din&query=SELECT * from flag.flag_<suffix>`
         },
         {
           type: "p",
-          text: "**Forgery 103:** Because the database account connects as the `postgres` superuser, PostgreSQL's `COPY ... FROM PROGRAM` feature demonstrates why least-privilege DB roles matter. In the lab, listing `/` and reading the discovered root flag file recovers the final flag:"
+          text: "**Forgery 103:** Because it connects as the `postgres` superuser, PostgreSQL's `COPY ... FROM PROGRAM` gives straight command execution. Listing `/` and reading the root flag file gets the last flag:"
         },
         {
           type: "code",
