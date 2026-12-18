@@ -2,7 +2,7 @@ window.PL1_POSTS.push({
   slug: "hunting-insider-data-staging-exfil",
   title: "Detecting quiet insider exfiltration and cloud sync abuse",
   subtitle: "Static DLP rules rarely catch a slow internal leak. Hunting archive staging, portable CLI sync tools, and 30-day download baselines works much better.",
-  date: "2026-11-18",
+  date: "2026-01-05",
   readTime: "9 min read",
   category: "THREAT HUNTING",
   mitre: ["T1074.001", "T1560.001", "T1567.002", "T1052.001"],
