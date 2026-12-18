@@ -160,7 +160,11 @@ DeviceFileEvents
         },
         {
           type: "p",
-          text: "In practice, `SpoofedRenames >= 2` tends to be high-signal enough to review directly, while `TotalRenames >= 30` catches bulk name-stripping when extensions stay the same. Happy hunting :-)"
+          text: "In practice, `SpoofedRenames >= 2` tends to be high-signal enough to review directly, while `TotalRenames >= 30` catches bulk name-stripping when extensions stay the same."
+        },
+         {
+          type: "p",
+          text: "Happy hunting :-)"
         }
       ]
     }
