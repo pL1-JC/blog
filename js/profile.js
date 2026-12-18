@@ -8,7 +8,7 @@ window.PL1_PROFILE = {
   aboutIntro: [
     "Friends call me **JC**, but I go by `pL1` or `player_one` online.",
     "I'm a husband and a father who is pretty deep into homesteading and self-sufficiency. I live in the woods with my family on our own large (or very large?) piece of land in the middle of nowhere. On the rare occasions I actually leave the woods, it's usually for a CTF.",
-    "Workwise, I've been in cybersecurity for over 15 years, bouncing between offensive security and defense before finding out I really enjoy hunting internal/behavioral threats in the private sector. Most of my research focuses on preventing that.",
+    "Workwise, I've been in cybersecurity for over 15 years, bouncing between offensive security and defence before finding out I really enjoy hunting internal/behavioral threats in the private sector. Most of my research focuses on preventing that.",
     "This blog is mostly my notebook on the internet: CTF write-ups, huntings paths, ideas, and whatever random math or side project caught my attention."
   ],
   certifications: [
