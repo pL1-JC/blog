@@ -17,11 +17,11 @@ window.PL1_POSTS.push({
       blocks: [
         {
           type: "p",
-          text: "KC7's DEF CON 2023 scenario (**Madam C.J. Walker Manufacturing Company**, `mcjwalker.com`, `1,867` employees inside the `CJWalker` database) models a classic SOC headache: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines. The other crew quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
+          text: "KC7's custom made scenario for DefCon 2023 features `CJ Walker`, a 1867 employees manufacturing company (`mcjwalker.com`). This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I undertood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines. The other crew quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
         },
         {
           type: "p",
-          text: "In a real incident, the loud ransomware eats 100% of the team's oxygen. The point of this walkthrough isn't just listing answers, it is showing how to unwind the ransomware methodically first, then step back and hunt for signals that don't belong to the ransomware crew."
+          text: "In a real incident, the loud ransomware eats 100% of the team's oxygen. The point of this writeup isn't just listing answers, it is showing how to unwind the ransomware methodically first, then step back and hunt for signals that don't belong to the ransomware crew."
         }
       ]
     },
