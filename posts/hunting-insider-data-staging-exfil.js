@@ -167,10 +167,8 @@ Recent24h
 | sort by AnomalyRatio desc`
         },
         {
-          type: "callout",
-          variant: "tip",
-          label: "CONTEXT ENRICHMENT",
-          text: "Join high-ratio hits against HR notice/offboarding flags or `IdentityLogonEvents` off-hours VPN anomalies. Behavioral staging paired with an organizational risk event turns a medium hunt lead into an actionable investigation."
+          type: "p",
+          text: "Happy hunting :-)"
         }
       ]
     }
