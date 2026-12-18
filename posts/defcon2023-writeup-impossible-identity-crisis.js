@@ -1,6 +1,6 @@
 window.PL1_POSTS.push({
   slug: "defcon2023-writeup-impossible-identity-crisis",
-  title: "CJWalker (DEFCON2023) write-up: an impossible identity crisis",
+  title: "MCJ Walker (DEFCON2023) write-up: an impossible identity crisis",
   subtitle: "Unwinding two overlapping intrusions at CJ Walker: a loud BitLocker ransomware wave on 164 hosts hiding a quiet Domain Admin compromise underneath.",
   date: "2026-12-16",
   readTime: "15 min read",
@@ -14,7 +14,7 @@ window.PL1_POSTS.push({
       blocks: [
         {
           type: "p",
-          text: "KC7's custom scenario for DEFCON 2023 features `CJ Walker (mcjwalker.com)`, a manufacturing company with 1800+ employees. This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I understood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines, while the other quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
+          text: "KC7's custom scenario for DEFCON 2023 features `MCJ Walker (mcjwalker.com)`, a manufacturing company with 1800+ employees. This track was only solved by <0.1% of the analysts on the platform. The difficulty rating is `Don't Bother` and I understood why: **two unrelated intrusions happening in the same week**. One crew detonates BitLocker ransomware across more than a hundred machines, while the other quietly sprays passwords, steals Domain Admin credentials, and exfiltrates R&D files."
         },
         {
           type: "p",
