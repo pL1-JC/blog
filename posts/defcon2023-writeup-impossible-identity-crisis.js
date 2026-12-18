@@ -179,6 +179,15 @@ AuthenticationEvents
         {
           type: "p",
           text: "Crazy scenario overall. One Domain Admin RDP session onto a sales machine (`XCMX-MACHINE`) six weeks earlier, mixed with no MFA on `MAIL-SERVER01`, gave the second crew keys to the whole domain right underneath a 164-host ransomware detonation."
+        },
+        {
+          type: "p",
+          text: "Difficulty rating `Don't Bother` and track only solved by <0.1% but hey, your boy got it :-)"
+        },
+        {
+          type: "image",
+          src: "images/MCJ_badge.png",
+          alt: "KC7 MCJ Walker badge"
         }
       ]
     }
