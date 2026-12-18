@@ -7,7 +7,7 @@ window.PL1_POSTS.push({
   subtitle: "Working cold inside a 6.9 million rows dataset: pivoting past broken alert templates and noisy red herrings to reconstruct the full SolarWinds Web Help Desk breach.",
   date: "2026-05-11",
   readTime: "18 min read",
-  category: ["THREAT HUNTING", "WRITE-UP"],
+  category: ["KC7", "WRITE-UP"],
   mitre: ["T1190", "T1003.001", "T1562.004", "T1564.006", "T1219", "T1567.002"],
   summary: "Tracing an unauthenticated SolarWinds Web Help Desk exploit through PsExec lateral movement, Velociraptor C2, hidden QEMU Linux VM persistence, and triple-channel financial credential exfiltration.",
   sections: [

@@ -7,7 +7,7 @@ window.PL1_POSTS.push({
   subtitle: "Why a ransomware investigation does not end at the Domain Controller: working backward from 83,000 encrypted files through an IAB handoff, noisy red herrings, and MFA-bypassing Citrix Bleed.",
   date: "2025-11-22",
   readTime: "16 min read",
-  category: ["THREAT HUNTING", "WRITE-UP"],
+  category: ["KC7", "WRITE-UP"],
   mitre: ["T1190", "T1003", "T1543.003", "T1053.005", "T1486", "T1490"],
   summary: "Working backward from a 166-host .Z0mbyt3 ransomware wave to uncover how a separate Citrix Bleed access broker broke in a month earlier, dumped RAM with MRCv120.exe, and handed off the foothold.",
   sections: [

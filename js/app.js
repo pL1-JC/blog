@@ -138,6 +138,7 @@
     if (upper.includes("DETECTION")) return "badge-det";
     if (upper.includes("WRITE")) return "badge-writeup";
     if (upper.includes("CTF")) return "badge-ctf";
+    if (upper.includes("KC7")) return "badge-kc7";
     if (upper.includes("RANDOM")) return "badge-random";
     return "badge-re";
   }
@@ -165,7 +166,7 @@
 
   function renderHomeView() {
     const p = DATA.profile;
-    const categories = ["ALL", "WRITE-UP", "THREAT HUNTING", "CTF", "REVERSE", "RANDOM"];
+    const categories = ["ALL", "WRITE-UP", "THREAT HUNTING", "CTF", "KC7", "RANDOM"];
     const posts = DATA.posts.filter(
       (post) =>
         state.categoryFilter === "ALL" ||
@@ -373,9 +374,37 @@
     `;
   }
 
+  function renderAboutItemList(items) {
+    if (!Array.isArray(items) || !items.length) return "";
+    const rows = items
+      .map((item) => {
+        const orgText = item.issuer || item.provider || "";
+        const org = orgText ? `<span class="about-item-org">${escapeHtml(orgText)}</span>` : "";
+        const cred = item.credentialId
+          ? `<span class="about-item-id">Credential ID: ${escapeHtml(item.credentialId)}</span>`
+          : "";
+        return `
+          <li class="about-item">
+            <div class="about-item-main">
+              <span class="about-item-name">${escapeHtml(item.name)}</span>
+              ${org}
+            </div>
+            ${cred}
+          </li>
+        `;
+      })
+      .join("");
+    return `<ul class="about-list">${rows}</ul>`;
+  }
+
   function renderAboutView() {
     const p = DATA.profile;
     const introHtml = (p.aboutIntro || []).map((para) => `<p>${formatProse(para)}</p>`).join("");
+    const mergedItems = [
+      ...(Array.isArray(p.certifications) ? p.certifications : []),
+      ...(Array.isArray(p.trainings) ? p.trainings : [])
+    ];
+    const credentialsHtml = renderAboutItemList(mergedItems);
 
     return `
       <div class="container">
@@ -383,15 +412,27 @@
           <h2 class="section-title">about</h2>
         </div>
 
-        <section class="about-body">
-          ${introHtml}
-          <a
-            href="${escapeHtml(safeExternalUrl(p.linkedin))}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-          >linkedin &#8599;</a>
-        </section>
+        <div class="about-body">
+          <section class="about-section" id="whoami">
+            <h3>01. whoami</h3>
+            ${introHtml}
+          </section>
+
+          <section class="about-section" id="credentials">
+            <h3>02. certs, trainings, workshops, etc</h3>
+            ${credentialsHtml}
+          </section>
+
+          <div class="about-connect">
+            <p class="about-connect-note">Feel free to connect.</p>
+            <a
+              href="${escapeHtml(safeExternalUrl(p.linkedin))}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn"
+            >linkedin &#8599;</a>
+          </div>
+        </div>
       </div>
     `;
   }

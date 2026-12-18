@@ -7,7 +7,7 @@ window.PL1_POSTS.push({
   subtitle: "Walking through the OBSIDIANPOSSUM intrusion step by step: starting from threat intel pivots, tracing credential theft, and catching a mid-intrusion goal shift once static IOCs go cold.",
   date: "2025-11-10",
   readTime: "15 min read",
-  category: ["THREAT HUNTING", "WRITE-UP"],
+  category: ["KC7", "WRITE-UP"],
   mitre: ["T1566.001", "T1059.001", "T1555.003", "T1021.002", "T1053.005", "T1041"],
   summary: "How to pivot from a threat intel report across endpoint, email, and auth logs, and what hypotheses to test when an attacker goes dark and changes targets.",
   sections: [

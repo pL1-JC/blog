@@ -321,6 +321,12 @@ pre {
   background: #1c1108;
 }
 
+.badge-kc7 {
+  color: #60a5fa;
+  border-color: #1d4ed8;
+  background: #0a162b;
+}
+
 .badge-mitre {
   color: var(--muted);
   border-color: var(--line);
@@ -425,7 +431,8 @@ pre {
   color: var(--fg);
 }
 
-.article-section code:not(pre code) {
+.article-section code:not(pre code),
+.about-section code:not(pre code) {
   padding: 0.1rem 0.32rem;
   font-size: 0.86em;
   color: var(--link-hover);
@@ -614,13 +621,89 @@ pre {
    ========================================================================== */
 
 .about-body {
-  max-width: 68ch;
+  max-width: 72ch;
   padding-top: 0.75rem;
+}
+
+.about-section {
+  margin-bottom: 2.1rem;
+}
+
+.about-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.about-section h3 {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line-subtle);
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--fg-bright);
 }
 
 .about-body p {
   margin: 0 0 1rem;
   color: var(--fg);
+}
+
+.about-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.about-item:last-child {
+  border-bottom: none;
+}
+
+.about-item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+}
+
+.about-item-name {
+  color: var(--fg-bright);
+  font-weight: 400;
+}
+
+.about-item-org {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.about-item-id {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.about-connect {
+  margin-top: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.about-body .about-connect-note {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .btn {
