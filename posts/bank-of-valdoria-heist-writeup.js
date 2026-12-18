@@ -225,6 +225,15 @@ ProcessEvents
         {
           type: "p",
           text: "On the detection side, four high-signal hunts fall straight out of this case: `msiexec` fetching remote `http://` or `https://` packages (especially `catbox.moe` and `supabase.co`), `reg.exe` setting `Services\\mpssvc` `Start = 4` near `sc stop mpssvc`, `qemu-system-*.exe` or `hostfwd=tcp::` scheduled tasks running out of public folders, and internal servers making outbound requests to `mega.nz`, `velociraptor.exe ... upload`, or `*.cloud.es.io/_bulk`."
+        },
+        {
+          type: "p",
+          text: "Less than 0.1% cleared this `Don't Bother` track, yet here we are :-)"
+        },
+        {
+          type: "image",
+          src: "images/valdoria_badge.png",
+          alt: "KC7 Valdoria Advanced Analyst badge"
         }
       ]
     }
