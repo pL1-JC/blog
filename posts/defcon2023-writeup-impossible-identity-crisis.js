@@ -10,7 +10,7 @@ window.PL1_POSTS.push({
   sections: [
     {
       id: "two-adversaries-trap",
-      heading: "01. Two adversaries at once",
+      heading: "Two adversaries at once",
       blocks: [
         {
           type: "p",
@@ -24,7 +24,7 @@ window.PL1_POSTS.push({
     },
     {
       id: "unwinding-bitlocker",
-      heading: "02. Unwinding BitLocker back to patient zero",
+      heading: "Unwinding BitLocker back to patient zero",
       blocks: [
         {
           type: "p",
@@ -61,7 +61,7 @@ ProcessEvents
     },
     {
       id: "scoping-phishing-infra",
-      heading: "03. Scoping the phishing campaign",
+      heading: "Scoping the phishing campaign",
       blocks: [
         {
           type: "p",
@@ -100,7 +100,7 @@ PassiveDns
     },
     {
       id: "hunting-ghost-in-the-wire",
-      heading: "04. Hunting the quiet intrusion underneath",
+      heading: "Hunting the quiet intrusion underneath",
       blocks: [
         {
           type: "p",
@@ -133,7 +133,7 @@ ProcessEvents
     },
     {
       id: "dc-dump-lsass-and-spray",
-      heading: "05. Tracing the DC dump, LSASS theft, and password spray",
+      heading: "Tracing the DC dump, LSASS theft, and password spray",
       blocks: [
         {
           type: "p",
